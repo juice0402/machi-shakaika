@@ -6,7 +6,7 @@ import { esc, fit, srcKokusei, h2, jpDate, fmt } from '../layout.mjs';
 import { PREFS } from '../areas.mjs';
 import { JMAP } from '../japan-map-data.mjs';
 import { kyouDays, kyouPool, kyouQ, addDays, KYOU_JS, KYOU_DAYS, KYOU_MIN_POP, KYOU_ORDER } from '../kyou.mjs';
-import { DOCCHI_N } from './quiz.mjs';
+import { DOCCHI_N, quizLi } from './quiz.mjs';
 import { qFmt } from '../quiz-core.mjs';
 import { ATSUME_JS } from '../atsume-core.mjs';
 
@@ -165,7 +165,8 @@ ${today}
 <noscript><p>このクイズはスクリプトで動きます。</p></noscript>
 <section id="mymap" class="side" hidden>${h2('わたしの地図')}<p class="mmc">答えた県<b>0</b>／47</p>${mine}<p class="note"><a href="/atsume/">街あつめ帳</a>に、答えた街のはんこがたまります</p></section>
 ${srcKokusei(munis)}
-${more({ munis, machi, start, nPool })}`,
+${more({ munis, machi, start, nPool })}
+${h2('ほかのクイズ')}<ul class="list">${['dobon', 'doko'].map(quizLi).join('')}</ul>`,
     script: JS,
   };
 }

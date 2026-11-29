@@ -287,3 +287,25 @@ test('備えの数字クイズのいちばん下に「ほかのクイズ」：�
   assert.ok(!body.includes('href="/quiz/sonae/"'), '自分へのリンク');
   assert.ok(!body.includes('/hinmoku/'), '品目ページへのリンク');
 });
+
+test('今日の1問のいちばん下に「ほかのクイズ」：ドボンクイズとこの街はどこ？の2つ・自分と品目ページへのリンクなし・説明は /quiz/ の一覧と同じ（#145）', { skip }, async () => {
+  const { quizPages, QUIZ_LIST } = await import('../src/pages/quiz.mjs');
+  const { kyouPage } = await import('../src/pages/kyou.mjs');
+  const ps = quizPages({ munis, items: readYaml('items.yml'), sources: readYaml('sources.yml'), machi: D });
+  const shelf = ps.find((p) => p.path === '/quiz/').body;
+  const { body } = kyouPage({ munis, machi: D, start: '2026-10-29', urlOfRow: () => '/x/' });
+  const h2s = [...body.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)];
+  const last = h2s.at(-1);
+  assert.equal(last[1].replace(/<[^>]+>/g, '').trim(), 'ほかのクイズ');
+  const tail = body.slice(last.index);
+  assert.ok(/<\/ul>\s*$/.test(tail), '「ほかのクイズ」の後ろに何かある');
+  const lis = [...tail.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><small class="sub">([^<]+)<\/small><\/li>/g)];
+  assert.deepEqual(lis.map((m) => m[1]), ['/quiz/dobon/', '/quiz/doko/']);
+  assert.equal((tail.match(/<a /g) ?? []).length, 2);
+  for (const [li, href, name, sub] of lis) {
+    assert.ok(shelf.includes(li), `${name} の行が /quiz/ の一覧とちがう`);
+    assert.equal(QUIZ_LIST[href.split('/')[2]][1], sub);
+  }
+  assert.ok(!body.includes('href="/quiz/kyou/"'), '自分へのリンク');
+  assert.ok(!body.includes('/hinmoku/'), '品目ページへのリンク');
+});

@@ -349,7 +349,7 @@
 - マージ：する
 - 足した：育てる山の補充（自動・2026-11-22）
 
-### [ ] 今日の1問（/quiz/kyou/）のいちばん下に「ほかのクイズ」
+### [x] 今日の1問（/quiz/kyou/）のいちばん下に「ほかのクイズ」（#145）
 - やること
   - `src/pages/kyou.mjs` の `kyouPage` の body のいちばん最後（`${more({ … })}` の「よくある問い」の後ろ）に、クイズ5つの「ほかのクイズ」（夜 #132・PR #133）と同じ形で `${h2('ほかのクイズ')}<ul class="list">…</ul>` を足す。並べるのは2つ：ドボンクイズ（/quiz/dobon/）・この街はどこ？（/quiz/doko/）
   - 1行は PR #133 で `src/pages/quiz.mjs` に置いた `QUIZ_LIST` の名前と説明の文から作る（直書きを増やさない）。今の行を作る `quizLi` は quiz.mjs の中だけの const なので、`export const quizLi` にして kyou.mjs で import する（kyou.mjs はもう `import { DOCCHI_N } from './quiz.mjs';` があるので、その行に足す）
