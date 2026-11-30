@@ -324,7 +324,7 @@ export function hinmokuPages({ items, sources, products, saigai = SAIGAI, ima = 
     body: `<p class="crumb"><a href="/">トップ</a> / <a href="/sonae/">備えの知識</a></p>
 <h1 class="city">備えの品目</h1>
 <ul class="list">${list.map((it) => `<li><a href="/hinmoku/${it.id}/">${esc(it.name)}</a><small class="sub">${esc(amount(it, days))}</small></li>`).join('')}</ul>
-<p><a class="go" href="/dougu/check/">チェックリスト</a></p>
+<p><a class="go" href="/dougu/check/">チェックリスト</a><br><a class="go" href="/dougu/keisan/">わが家の人数で計算する</a></p>
 ${shelfText(list, items, saigai)}
 ${h2('出典')}
 ${sourceText([...new Set([...days.sources, ...items.yohairyo_sources, ...list.flatMap((it) => it.sources)])], sources)}`,

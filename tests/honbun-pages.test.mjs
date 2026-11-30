@@ -80,6 +80,15 @@ test('品目：早見表は per_day のある品目だけ。数字は items.yml 
   assert.ok(!/楽天/.test(off.body));
 });
 
+test('夜 #147：品目の一覧からわが家の人数で計算する道が1つ（災害時モードでも）', () => {
+  for (const saigai of [false, true]) {
+    const p = hinmokuPages({ items, sources, products: null, saigai }).find((x) => x.path === '/hinmoku/');
+    assert.equal((p.body.match(/href="\/dougu\/keisan\/"/g) ?? []).length, 1, `saigai=${saigai}`);
+    assert.ok(p.body.includes('<a class="go" href="/dougu/check/">チェックリスト</a><br><a class="go" href="/dougu/keisan/">わが家の人数で計算する</a>'), `saigai=${saigai}`);
+    assert.ok(!/data-keep/.test(p.body), `saigai=${saigai}`);
+  }
+});
+
 test('クイズ5：本文600字以上・広告なし・問題の数はページのスクリプトと同じ・答えは送らない', { skip }, () => {
   const ps = [...quizPages({ munis, items, sources, machi }), kyouPage({ munis, machi, start: '2026-10-29', urlOfRow: () => '/x/' })];
   for (const p of ps) {
