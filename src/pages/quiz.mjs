@@ -139,7 +139,7 @@ export const QUIZ_LIST = {
   hint: ['ヒントで街あて', '少ないヒントで当てるほど高い点。5問'],
   sonae: ['備えの数字クイズ', '水・食事・携帯トイレの量のめやす5問'],
 };
-const quizLi = (id) => `<li><a href="/quiz/${id}/">${QUIZ_LIST[id][0]}</a><small class="sub">${QUIZ_LIST[id][1]}</small></li>`;
+export const quizLi = (id) => `<li><a href="/quiz/${id}/">${QUIZ_LIST[id][0]}</a><small class="sub">${QUIZ_LIST[id][1]}</small></li>`;
 // クイズのいちばん下の「ほかのクイズ」（2つまで。5つのクイズには今日の1問・備え・街あつめ帳は入れない。備えは今日の1問とどっちが多い？・#140）
 export const QUIZ_HOKA = { docchi: ['dobon', 'narabe'], dobon: ['docchi', 'doko'], doko: ['hint', 'dobon'], narabe: ['docchi', 'dobon'], hint: ['doko', 'narabe'], sonae: ['kyou', 'docchi'] };
 const hokaQuiz = (id) => `\n${h2('ほかのクイズ')}<ul class="list">${QUIZ_HOKA[id].map(quizLi).join('')}</ul>`;
