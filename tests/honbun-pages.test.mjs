@@ -20,6 +20,7 @@ import { kyouPage } from '../src/pages/kyou.mjs';
 import { toolPages } from '../src/pages/kurabe.mjs';
 import { kigenPages, KIGEN_NOTICE_DAYS } from '../src/pages/kigen.mjs';
 import { sonaePages } from '../src/pages/sonae.mjs';
+import { YOMIMONO } from '../src/pages/sonae-yomimono.mjs';
 import { topPage } from '../src/pages/top.mjs';
 
 const items = readYaml('items.yml');
@@ -56,6 +57,30 @@ test('品目6と入口：商品なしで本文600字以上・楽天以外への�
     assert.ok(count(p) >= HONBUN_MIN, `${p.path} ${count(p)}字`);
     for (const m of p.body.matchAll(/href="([^"]+)"/g)) assert.ok(m[1].startsWith('/'), `${p.path}：サイトの外へのリンク ${m[1]}`);
     wording(p);
+  }
+});
+
+test('品目：「あわせて」にその品目の読みものが1行（水→断水・ライトとバッテリー→持ち出し袋。#155）', () => {
+  const want = { mizu: 'dansui', light: 'mochidashi', battery: 'mochidashi' };
+  const yomi = Object.fromEntries(YOMIMONO.map((y) => [y.key, y]));
+  for (const saigai of [false, true]) {
+    const pages = hinmokuPages({ items, sources, products: null, saigai });
+    for (const it of items.items.filter((x) => x.hinmoku)) {
+      const p = pages.find((x) => x.path === `/hinmoku/${it.id}/`);
+      const at = p.body.indexOf('あわせて</h2>');
+      assert.ok(at >= 0, `${p.path}：あわせて がない`);
+      const ul = p.body.slice(at, p.body.indexOf('</ul>', at));
+      const y = yomi[want[it.id]];
+      if (y) {
+        assert.equal(p.body.split(`href="${y.path}"`).length - 1, 1, `${p.path} saigai=${saigai}：${y.path} が1つ`);
+        const li = `<li><a href="${y.path}">${y.name}</a></li>`;
+        assert.ok(ul.includes(li), `${p.path} saigai=${saigai}：${li}`);
+        assert.ok(ul.indexOf(li) < ul.indexOf('ほかの品目'), `${p.path}：ほかの品目より前`);
+        assert.ok(ul.match(/<li>/g).length <= 4, `${p.path}：4行まで`);
+      } else {
+        for (const k of ['dansui', 'mochidashi']) assert.ok(!p.body.includes(`href="${yomi[k].path}"`), `${p.path} saigai=${saigai}：${yomi[k].path} がある`);
+      }
+    }
   }
 });
 
