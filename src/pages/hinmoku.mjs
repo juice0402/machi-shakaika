@@ -7,8 +7,11 @@ import { SHOW, cleanName } from '../rakuten.mjs';
 import { SAIGAI } from '../mode.mjs';
 import { KIGEN_NOTICE_DAYS, kigenHref } from './kigen.mjs';
 import { KOYOMI_CSS } from '../koyomi.mjs';
+import { YOMIMONO } from './sonae-yomimono.mjs';
 
 const SONAE = { mizu: ['/sonae/bichiku/', '備蓄の量のめやす'], shushoku: ['/sonae/rolling-stock/', 'ローリングストック'], 'keitai-toilet': ['/sonae/keitai-toilet/', '携帯トイレの備え'], gas: ['/sonae/fuyu-teiden/', '冬の停電と寒さの備え'], light: ['/sonae/fuyu-teiden/', '冬の停電と寒さの備え'], battery: ['/sonae/fuyu-teiden/', '冬の停電と寒さの備え'] };
+// その品目を書いた読みもの（「あわせて」の SONAE の次の1行。名前と URL は YOMIMONO から・#155）
+const YOMI = { mizu: 'dansui', light: 'mochidashi', battery: 'mochidashi' };
 
 // 商品を見るたびに入れかえる（持っている KEEP 件から SHOW 件。スクリプトが動かなければ最初の SHOW 件）
 export const SHOP_JS = `(()=>{document.querySelectorAll('ul.shop').forEach(u=>{const li=[...u.children],k=+u.dataset.show||3;if(li.length<=k)return;for(let i=li.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[li[i],li[j]]=[li[j],li[i]]}li.forEach((x,i)=>{x.hidden=i>=k;u.append(x)})})})();`;
@@ -332,6 +335,7 @@ ${sourceText([...new Set([...days.sources, ...items.yohairyo_sources, ...list.fl
   for (const it of list) {
     const shop = products?.items?.[it.id];
     const rel = SONAE[it.id];
+    const yomi = YOMIMONO.find((y) => y.key === YOMI[it.id]);
     const own = jimae(it, items, sources);
     out.push({
       path: `/hinmoku/${it.id}/`,
@@ -354,7 +358,7 @@ ${own.html}
 ${shopList(shop, products?.fetchedAt)}
 ${own.after}
 ${h2('あわせて')}
-<ul class="list"><li><a href="/dougu/check/">チェックリスト</a></li>${rel ? `<li><a href="${rel[0]}">${esc(rel[1])}</a></li>` : ''}<li><a href="/hinmoku/">ほかの品目</a></li></ul>
+<ul class="list"><li><a href="/dougu/check/">チェックリスト</a></li>${rel ? `<li><a href="${rel[0]}">${esc(rel[1])}</a></li>` : ''}${yomi ? `<li><a href="${yomi.path}">${esc(yomi.name)}</a></li>` : ''}<li><a href="/hinmoku/">ほかの品目</a></li></ul>
 ${h2('出典')}
 ${sourceText([...new Set([...it.sources, ...own.src])], sources)}`,
       script: (shop?.length ? SHOP_JS : '') + (calcPart(it, cc) ? CALC_JS : ''),
