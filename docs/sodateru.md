@@ -362,7 +362,7 @@
 - マージ：する
 - 足した：育てる山の補充（自動・2026-11-22）
 
-### [ ] 備えの品目（/hinmoku/）の「チェックリスト」の行に、わが家の人数で計算する道
+### [x] 備えの品目（/hinmoku/）の「チェックリスト」の行に、わが家の人数で計算する道（#147）
 - やること：品目の一覧（`src/pages/hinmoku.mjs` の `hinmokuPages` の path '/hinmoku/' の body）の `<p><a class="go" href="/dougu/check/">チェックリスト</a></p>` を、`<p><a class="go" href="/dougu/check/">チェックリスト</a><br><a class="go" href="/dougu/keisan/">わが家の人数で計算する</a></p>` にする（`<br>` でつなぐ・/dougu/keisan/ の `a.go` の行の形）。一覧の行の量は「4人家族の◯日分」（`amount()`）なので、ほかの人数の量はこのリンクの先で出せる。一覧・`shelfText`・出典・説明文（description）・品目ページ6つは変えない
 - できあがりの条件：`npm run check` が緑（`ALLOW_MISSING_HINAN_LIST=1 npm run check`）。tests/honbun-pages.test.mjs に1つ足す（`hinmokuPages(...).find((x) => x.path === '/hinmoku/')` の今の形をまねる）：/hinmoku/ に /dougu/keisan/ へのリンクが1つある・災害時モード（`saigai: true`）でも同じ。/hinmoku/<id>/ の6ページの HTML は1文字も変わらない（ビルドの結果をくらべる）。スマホ 390×660 で品目の一覧の6行が今と同じく1画面めに入る（足した行で押し出さない）。`node scripts/honbun.mjs dist --pages` の /hinmoku/ の地の文が今より減らない。足した所のスクショ（スマホとパソコン）を並べて1枚で PR に
 - 決まったこと：連絡 C-026（11/6）③「自分で計算できる・自分の数字が残る（自分の条件で出す・残す・持ち帰る）」と連絡 C-027（11/12）「決まりは続く：自分のサイトの中だけで渡り歩ける道を、理由の分かる形で、数をしぼって（ほかのサイトへのリンクは作らない）」（どちらも claude/common-tasks.md）。引き継ぎ claude/machi-handoff.md「大事な決めごと」のサイトの中の沼に「今ある部品だけ・表示の速さを落とさない」。11/22 の補充で main（4b960cf）のビルドを数えたら、/hinmoku/ の main の中のリンクはトップ・備えの知識・品目6つ・チェックリストだけで、量の計算（/dougu/keisan/）への道がなかった。リンクの文「わが家の人数で計算する」は /quiz/sonae/ の結果の箱と同じ言葉。12/1 までは1回1つの小さな足し・サイトの中のつなぎはしてよい・machi はくらべ役で作りを大きく変えない（連絡 C-028）
