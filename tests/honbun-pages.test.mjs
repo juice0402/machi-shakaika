@@ -294,7 +294,19 @@ test('夜 #119：/dougu/keisan/ に data-keep つきの /dougu/karte/ へのリ�
   assert.equal((ks.match(/href="\/dougu\/karte\/"/g) ?? []).length, 1);
   assert.ok(ks.includes(`この人数でチェックリストを見る</a><br>${link}<br>`));
   assert.ok(runCalc(ks, '?n=2&d=7').keeps.includes('/dougu/karte/?n=2&d=7'));
-  for (const p of ps.filter((x) => x.path !== '/dougu/keisan/')) assert.ok(!p.body.includes('data-keep href="/dougu/karte/"'), p.path);
+  for (const p of ps.filter((x) => !['/dougu/keisan/', '/sonae/bichiku/'].includes(x.path))) assert.ok(!p.body.includes('data-keep href="/dougu/karte/"'), p.path);
+});
+
+// 夜 #149（C-026・C-027）：/sonae/bichiku/ の早見表の下のチェックリストの行にも、同じ人数と日数で防災カルテへ。1つ・チェックリストのすぐ後ろ
+test('夜 #149：/sonae/bichiku/ に data-keep つきの /dougu/karte/ へのリンクが1つ', () => {
+  const ps = sonaePages({ cc, items, sources });
+  const bk = ps.find((p) => p.path === '/sonae/bichiku/').body;
+  const link = '<a class="go" data-keep href="/dougu/karte/">この人数で防災カルテを作る</a>';
+  assert.equal(bk.split(link).length - 1, 1);
+  assert.equal((bk.match(/data-keep href="\/dougu\/karte\/"/g) ?? []).length, 1);
+  assert.ok(bk.includes(`この人数でチェックリストを見る</a><br>${link}`));
+  assert.ok(bk.indexOf(link) < bk.indexOf('yohairyo'));
+  assert.ok(runCalc(bk, '?n=2&d=7').keeps.includes('/dougu/karte/?n=2&d=7'));
 });
 
 // 夜 #104（C-026）：/sonae/keitai-toilet/ と /sonae/rolling-stock/ でも、わが家の人数の量をその場で出す。カードは1つめの段落の下・1つだけ

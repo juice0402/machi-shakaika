@@ -139,7 +139,7 @@ ${h2('人数と日数の早見表')}
 <h3>水</h3>${hayami(cc, 'mizu', 'L')}
 <h3>食事</h3>${hayami(cc, 'shushoku', '食')}
 <h3>携帯トイレ</h3>${hayami(cc, 'keitai-toilet', '回分')}
-<p><a class="go" data-keep href="/dougu/check/">この人数でチェックリストを見る</a></p>
+<p><a class="go" data-keep href="/dougu/check/">この人数でチェックリストを見る</a><br><a class="go" data-keep href="/dougu/karte/">この人数で防災カルテを作る</a></p>
 ${h2('高齢の家族や小さな子どもがいる家', 'yohairyo')}
 <p>乳幼児、妊娠中の人、高齢の人、持病や食物アレルギーのある人は、ふだんの食事や薬が手に入りにくくなると困りやすい人です。こうした家族がいる家では、少なくとも${y}日分の備えが勧められています。</p>
 <p>${y}日分は、${w}L×人数×${y}日。2人なら水は${need(w, 2, y)}Lです。</p>
