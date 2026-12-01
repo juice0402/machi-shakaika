@@ -532,7 +532,7 @@ sources:
     publisher: 国土地理院
     title: 指定緊急避難場所・指定避難所データ
     url: https://www.gsi.go.jp/bousaichiri/hinanbasho.html
-    checked: 2026-10-22
+    checked: 2026-12-01
     about: 市町村が登録し公開に同意したものだけ。載っていない＝無い、ではない
 
   - id: gsi-menseki
@@ -540,8 +540,24 @@ sources:
     publisher: 国土地理院
     title: 免責事項・ご利用上の注意（指定緊急避難場所・指定避難所データ）
     url: https://www.gsi.go.jp/bousaichiri/hinanbasho-menseki.html
-    checked: 2026-10-22
+    checked: 2026-12-01
     about: ご利用上の注意4点。第三者に出すときは、これらが正しく伝わるようにする
+
+  - id: gsi-hinanbasho-help
+    kind: sonae
+    publisher: 国土地理院
+    title: 指定緊急避難場所・指定避難所データ
+    url: https://www.gsi.go.jp/bousaichiri/hinanbasho-help.html
+    checked: 2026-12-01
+    about: 利用方法。地理院地図の「地図の種類」から「災害伝承・避難場所等」をえらび、注意事項に同意すると、災害種別ごとの記号が出る。記号を押すと施設名
+
+  - id: bousai-hinanbasho
+    kind: sonae
+    publisher: 防災庁
+    title: 避難場所に関すること
+    url: https://www.bousai.go.jp/taisaku/hinanbasyo.html
+    checked: 2026-12-01
+    about: 指定緊急避難場所は命を守るために緊急的に避難する場所で災害種別ごとに指定、指定避難所は一定期間滞在するための施設等で災害種別に限らず指定。どちらも市町村長が指定し、兼ねることができる
 
   - id: gsi-download
     kind: rule

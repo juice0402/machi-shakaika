@@ -2,7 +2,8 @@
 // 街とつながる2本（10/27 #18）：ひとり暮らし（/sonae/hitorigurashi/）・マンション（/sonae/mansion/）。市区町村ページ「この街の備え」の行から
 // 作りは冬の停電（sonae-fuyu.mjs）と同じ：起きること → 前に足すものの表。発生中の行動・避難の判断は書かず、1行で気象庁・自治体・ハザードマップへ
 // 数字はすべて data/items.yml（days・mizu・shushoku・keitai-toilet・yohairyo_days）から。出典は items.yml の jishin・zaitaku・akachan・hitori・mansion の sources
-import { esc, h2, fit, srcKokusei } from '../layout.mjs';
+import { readFileSync } from 'node:fs';
+import { esc, h2, fit, srcKokusei, fmt, jpDate } from '../layout.mjs';
 import { need, bottles } from '../calc.mjs';
 import { PREFS } from '../areas.mjs';
 import { readMunis } from '../munis.mjs';
@@ -25,6 +26,7 @@ export const YOMIMONO = [
   { key: 'mochidashi', path: '/sonae/mochidashi/', name: '非常用持ち出し袋と家の備蓄のちがい', group: '量と品目', date: '2026-11-17' },
   { key: 'renraku', path: '/sonae/renraku/', name: '家族の連絡のしかた', group: '家族と住まい', date: '2026-11-21' },
   { key: 'setaininzu', path: '/sonae/setai-ninzu/', name: '世帯の人数と備蓄の量', group: '量と品目', date: '2026-11-28' },
+  { key: 'hinanbasho', path: '/sonae/hinanbasho/', name: '指定緊急避難場所と指定避難所のちがい', group: '量と品目', date: '2026-12-01' },
 ];
 
 // 読みものの全部（YOMIMONO・家の外 SOTO・冬の停電）。/sonae/ の棚と末尾はここから
@@ -81,7 +83,10 @@ ${others.length ? `<p>${others.map((y) => `<a href="${y.path}">${esc(y.name)}</a
 }
 
 // z（全国の値）と munis（国勢調査）は build.mjs から。なければ data/estat/munis.json を読む（テスト用）
-export function yomimonoPages({ cc, items, sources, munis = readMunis(), z = derive(munis?.areas['00000']) }) {
+// 避難場所の数（国土地理院のデータ。build.mjs から。なければ data/hinan/ を読む・テスト用）
+const readHinan = (f) => JSON.parse(readFileSync(new URL(`../../data/hinan/${f}`, import.meta.url), 'utf8'));
+
+export function yomimonoPages({ cc, items, sources, munis = readMunis(), z = derive(munis?.areas['00000']), hinan = readHinan('counts.json'), hinanMeta = readHinan('meta.json') }) {
   const err = checkYomimono(items, sources);
   if (err.length) throw new Error(err.map((e) => `データ：${e}`).join('\n'));
   const { by, days } = cc;
@@ -596,6 +601,58 @@ ${tail(items, 'setaininzu')}
 <p class="why">災害が起きたときの動き方や避難は、<a href="https://www.jma.go.jp/bosai/">気象庁</a>の情報、市区町村の案内、<a href="${esc(hazard.url)}" rel="noopener">ハザードマップ</a>で確かめます。</p>
 ${h2('出典')}
 ${sourceList(items.setaininzu.sources, sources)}`,
+    });
+  }
+  // ---------- 指定緊急避難場所と指定避難所のちがい（12/1） ----------
+  //   言葉・法の条・制度の始まり・災害の種類は items.yml の hinanbasho（出典の言い方のまま）
+  //   全国の数は data/hinan/counts.json の合計と meta.json の取得日。人口あたり・順位・街くらべにしない
+  {
+    const hb = items.hinanbasho;
+    const rows = Object.values(hinan?.areas ?? {});
+    const basho = rows.reduce((s, r) => s + r[0], 0);
+    const hinanjo = rows.reduce((s, r) => s + r[1], 0);
+    if (!(basho > 0 && hinanjo > 0)) throw new Error('指定緊急避難場所と指定避難所のちがい：避難場所の数がない');
+    const got = jpDate(hinanMeta.checked);
+    out.push({
+      path: '/sonae/hinanbasho/',
+      title: '指定緊急避難場所と指定避難所のちがい（逃げる所と過ごす所・家の近くの確かめ方）',
+      description: fit(
+        [`指定緊急避難場所は命を守るために急いで逃げる所で、災害の種類ごとに指定。指定避難所は危険がなくなるまで過ごす所。全国で${fmt(basho)}か所と${fmt(hinanjo)}か所が国土地理院のデータに載る。`],
+        [['家の近くは地理院地図で種類ごとに見られる。', '']],
+      ),
+      head: `<style>${CSS}</style>`,
+      body: `${crumb}
+<h1 class="city">指定緊急避難場所と指定避難所のちがい</h1>
+<p class="lead">逃げる所と過ごす所を、前に確かめておく</p>
+${CALC}
+${table(['起きること', '前に足すもの'], [
+  ['命に危険が迫る', '急いで逃げる', '指定緊急避難場所', '災害の種類ごとに指定'],
+  ['家に戻れない', '危険がなくなるまで', '指定避難所', '災害の種類に限らず指定'],
+  ['行き先が変わる', '津波・洪水・土砂など', '種類ごとの場所', '地理院地図で種類をえらぶ'],
+  ['一覧が古いことも', '載っていない場所も', '市区町村の情報', '最新は市区町村に確かめる'],
+  ['家が無事なとき', '家で過ごす', '在宅避難の備え', `水は1人1日${w}L`],
+])}
+<div class="prose">
+${h2('逃げる所と過ごす所')}
+<p>指定緊急避難場所は、災害の危険から命を守るために、急いで逃げる場所です。指定避難所は、災害の危険がなくなるまでの一時的な避難施設だと、国土地理院のページにあります。名前は似ていますが、役目がちがいます。</p>
+<p>どちらも、災害対策基本法という法律にもとづいて、市町村長、つまり市長や町長・村長が指定します。防災庁のページでは、指定避難所は、避難してきた人が一定の期間とどまるための施設とされています。1つの施設が両方を兼ねることもできます。国土地理院によると、この2つを指定するしくみは${hb.seido}から始まりました。</p>
+${h2('災害の種類ごとの指定')}
+<p>指定緊急避難場所は、災害の種類ごとに指定されます。国土地理院のデータでは${hb.shurui.length}つの種類があり、${hb.shurui.join('、')}です。指定避難所は、災害の種類に限らず指定されます。</p>
+<p>国土地理院は、2つのちがいと、指定緊急避難場所が災害の種類ごとに指定されていることを知った上で、データを使うよう求めています。1か所がいくつもの種類で指定されていることもあれば、一部の種類だけのこともあります。家の近くの場所も、名前だけでなく、どの種類で指定されているかまで見ておきます。</p>
+${h2('全国の数とデータの注意')}
+<p>国土地理院のデータを${got}に取得して数えると、全国${fmt(rows.length)}の市区町村の合計で、指定緊急避難場所は${fmt(basho)}か所、指定避難所は${fmt(hinanjo)}か所が載っています。</p>
+<p>このデータに載るのは、市町村が登録して、公開に同意したものだけです。国土地理院は、最新でない場合や載っていない場合があるので、最新のくわしい様子は必ずその市町村に確かめるよう書いています。データは随時更新されるので、前に印刷した一覧は、あとで変わっていることがあります。</p>
+${h2('家の近くを確かめる')}
+<p>国土地理院の地図サービス、地理院地図では、指定緊急避難場所を災害の種類ごとに見られます。「地図の種類」から「災害伝承・避難場所等」をえらび、注意事項に同意すると、えらんだ種類の場所が記号で出ます。記号を押すと、施設の名前などが出ます。</p>
+<p>このサイトでも、ページのある市区町村では、国土地理院のデータをもとにした指定緊急避難場所と指定避難所の一覧を開けます。街のページは<a href="/">トップ</a>の市区町村さがしから探せます。災害の種類ごとの数も、街のページに出しています。</p>
+${h2('家で過ごすとき')}
+<p>指定避難所は、避難してきた人がしばらくとどまる施設です。家で過ごすときに置いておく水や食べ物、トイレの備えは、<a href="/sonae/zaitaku-hinan/">在宅避難の備え</a>にまとめました。家族が別々の場所にいるときの連絡と集まる場所は、<a href="/sonae/renraku/">家族の連絡のしかた</a>にあります。</p>
+</div>
+<p class="src">出典：国土地理院「指定緊急避難場所データ」「指定避難所データ」を加工して作成（${got}取得）</p>
+${tail(items, 'hinanbasho')}
+<p class="why">避難するかどうかや、どこへ避難するかは、<a href="https://www.jma.go.jp/bosai/">気象庁</a>の情報、市区町村の案内、<a href="${esc(hazard.url)}" rel="noopener">ハザードマップ</a>で確かめます。</p>
+${h2('出典')}
+${sourceList(hb.sources, sources)}`,
     });
   }
   return out;
