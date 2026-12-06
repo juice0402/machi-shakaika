@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { readYaml } from '../src/data.mjs';
 import { calcConf, need } from '../src/calc.mjs';
@@ -36,9 +37,15 @@ test('読みもの：本文の数字は items.yml とそこから計算したも
   const zz = derive(mu.areas['00000']);
   const dec = (v) => (Math.round(v * 10) / 10).toFixed(1).split('.').map(Number);
   const setai = new Set([...dec(zz.perHh), ...dec((zz.single / zz.ippan) * 100), ...PREFS.flatMap((q) => dec(mu.areas[`${q.code}000`].perHh)), ...[w, t, m].flatMap((v) => [1, 2, 4].map((n) => need(v, n, better))), need(w, Number((Math.round(zz.perHh * 10) / 10).toFixed(1)), better), bottles(w, 1, better, 2), bottles(w, 4, better, 2), items.items.find((it) => it.id === 'gas').example_qty, 5]);
+  // 指定緊急避難場所と指定避難所のちがい：国土地理院のデータの全国の合計・市区町村の数・取得日と、items.yml の hinanbasho
+  const hc = JSON.parse(readFileSync('data/hinan/counts.json', 'utf8'));
+  const hm = JSON.parse(readFileSync('data/hinan/meta.json', 'utf8'));
+  const hr = Object.values(hc.areas);
+  const hb = items.hinanbasho;
+  const hinan = new Set([hr.reduce((s, r) => s + r[0], 0), hr.reduce((s, r) => s + r[1], 0), hr.length, hb.shurui.length, ...hm.checked.split('-').map(Number), ...hb.seido.match(/\d+/g).map(Number)]);
   for (const p of pages) {
-    const ok = (n) => allowed.has(n) || (p.path === '/sonae/setai-ninzu/' && setai.has(n));
-    const nums = (text(p.body).replace(/（\d{4}年\d{1,2}月\d{1,2}日確認）/g, '').replace(/（\d{4}年\d{1,2}月\d{1,2}日現在・\d{4}年\d{1,2}月\d{1,2}日公表）/g, '').replace(/令和\d+年/g, '').match(/\d+/g) ?? []).map(Number);
+    const ok = (n) => allowed.has(n) || (p.path === '/sonae/setai-ninzu/' && setai.has(n)) || (p.path === '/sonae/hinanbasho/' && hinan.has(n));
+    const nums = (text(p.body).replace(/(\d),(\d)/g, '$1$2').replace(/（\d{4}年\d{1,2}月\d{1,2}日確認）/g, '').replace(/（\d{4}年\d{1,2}月\d{1,2}日現在・\d{4}年\d{1,2}月\d{1,2}日公表）/g, '').replace(/令和\d+年/g, '').match(/\d+/g) ?? []).map(Number);
     assert.ok(nums.length >= 3, p.path);
     for (const n of nums) assert.ok(ok(n), `${p.path}：${n} は items.yml にない数字`);
   }
