@@ -390,7 +390,7 @@
 - マージ：する
 - 足した：育てる山の補充（自動・2026-11-26）
 
-### [ ] 品目ページ（水・ライト・モバイルバッテリー）の「あわせて」に、その品目を書いた読みもの
+### [x] 品目ページ（水・ライト・モバイルバッテリー）の「あわせて」に、その品目を書いた読みもの（#155）
 - やること
   - 品目ページ（`src/pages/hinmoku.mjs` の `hinmokuPages` の各品目の body）の `${h2('あわせて')}` の `<ul class="list">` は今、チェックリスト・`SONAE[it.id]` の1つ・ほかの品目の3行。ここに、その品目を書いた新しい読みものを1行だけ足す：水（/hinmoku/mizu/）→ 断水の備え（/sonae/dansui/）、ライト（/hinmoku/light/）とモバイルバッテリー（/hinmoku/battery/）→ 非常用持ち出し袋と家の備蓄のちがい（/sonae/mochidashi/）。足す行は `SONAE` の行のすぐ後ろ・「ほかの品目」の前
   - 読みものの名前は `src/pages/sonae-yomimono.mjs` の `YOMIMONO`（key 'dansui'・'mochidashi' の name と path）から入れる（直書きしない）。品目と読みものの組み合わせは hinmoku.mjs に `{ mizu: 'dansui', light: 'mochidashi', battery: 'mochidashi' }` のような小さな表で置く
