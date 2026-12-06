@@ -1,24 +1,24 @@
 {
- "fetched": "2026-11-30",
- "checked": "2026-11-30",
+ "fetched": "2026-12-07",
+ "checked": "2026-12-07",
  "total": {
-  "basho": 116022,
-  "hinanjo": 83481
+  "basho": 115984,
+  "hinanjo": 83450
  },
  "files": {
   "basho": {
-   "etag": "\"103c33b-661004a1629d2\"",
-   "lastModified": "Tue, 24 Nov 2026 07:02:11 GMT",
-   "bytes": 17023803
+   "etag": "\"103add5-66178e4b3fc1c\"",
+   "lastModified": "Mon, 30 Nov 2026 06:55:21 GMT",
+   "bytes": 17018325
   },
   "hinanjo": {
-   "etag": "\"b2dd1f-661004a164141\"",
-   "lastModified": "Tue, 24 Nov 2026 07:02:11 GMT",
-   "bytes": 11722015
+   "etag": "\"b2cfda-66178e4b41f43\"",
+   "lastModified": "Mon, 30 Nov 2026 06:55:21 GMT",
+   "bytes": 11718618
   },
   "history": {
-   "etag": "\"16135-661004a1606aa\"",
-   "lastModified": "Tue, 24 Nov 2026 07:02:11 GMT",
+   "etag": "\"16135-66178e4b3cd3d\"",
+   "lastModified": "Mon, 30 Nov 2026 06:55:21 GMT",
    "bytes": 90421
   }
  }
