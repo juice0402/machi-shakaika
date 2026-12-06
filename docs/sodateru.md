@@ -380,7 +380,7 @@
 - マージ：する
 - 足した：育てる山の補充（自動・2026-11-26）
 
-### [ ] 携帯トイレの備え（/sonae/keitai-toilet/）の「この人数でチェックリストを見る」の行に、同じ人数と日数で防災カルテへ
+### [x] 携帯トイレの備え（/sonae/keitai-toilet/）の「この人数でチェックリストを見る」の行に、同じ人数と日数で防災カルテへ（#153）
 - やること：/sonae/keitai-toilet/（`src/pages/sonae.mjs` の path '/sonae/keitai-toilet/' の body）のいちばん下の `<p><a class="go" data-keep href="/dougu/check/">この人数でチェックリストを見る</a></p>`（「携帯トイレの品目と商品」の行の次・`a8Ad('stoole')` の前）に、`<br><a class="go" data-keep href="/dougu/karte/">この人数で防災カルテを作る</a>` を足す（前の項目と同じ形）。計算カード・ほかの文とリンク・A8 の文字の広告・出典・説明文は変えない
 - 順番：前の項目（備蓄の量のめやすから防災カルテへ）のあと（同じテストを直すので、そのブランチがマージ待ちなら、その上に作る）
 - できあがりの条件：`npm run check` が緑（`ALLOW_MISSING_HINAN_LIST=1 npm run check`）。tests/honbun-pages.test.mjs の夜 #119 のテスト（前の項目で直したもの）に /sonae/keitai-toilet/ を足す：リンクが1つ・「この人数でチェックリストを見る</a><br>」のすぐ後ろ・`runCalc(本文, '?n=2&d=7').keeps` に '/dougu/karte/?n=2&d=7'・リンクが A8 の広告（`a8Ad('stoole')` の出力）より前。ほかのページにないことは残す。playwright で、カードを2人・7日にしてリンクを押すと、カルテの人数が2・日数が7日になる。スマホ 390×660 の1画面めは今と同じ（main のビルドと画素までくらべる。a8.net は route で止める）。`node scripts/honbun.mjs dist --pages` の /sonae/keitai-toilet/ の地の文が今より減らない。足した所のスクショ（スマホとパソコン）を並べて1枚で PR に

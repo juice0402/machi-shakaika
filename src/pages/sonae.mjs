@@ -237,7 +237,7 @@ ${
 ${h2('いっしょに置くもの')}
 <p>首相官邸の備蓄の例には、携帯トイレといっしょにトイレットペーパーとティッシュペーパーが入っています。長崎市は、非常持出品の例にも携帯トイレを入れています。家に置く分と持ち出す袋に入れる分は、<a href="/dougu/check/">チェックリスト</a>で別々に印をつけられます。長崎市の例には、洗面用具やマスクなどの感染予防の用品、生理用品も入っていて、トイレのまわりで使うものとしていっしょにそろえられます。</p>
 <p><a data-keep href="/hinmoku/keitai-toilet/">携帯トイレの品目と商品</a></p>
-<p><a class="go" data-keep href="/dougu/check/">この人数でチェックリストを見る</a></p>
+<p><a class="go" data-keep href="/dougu/check/">この人数でチェックリストを見る</a><br><a class="go" data-keep href="/dougu/karte/">この人数で防災カルテを作る</a></p>
 </div>
 ${a8Ad('stoole')}
 ${h2('出典')}
