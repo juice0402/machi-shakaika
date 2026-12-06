@@ -14,6 +14,7 @@ import { KYOU_ORDER } from '../src/kyou.mjs';
 import { page } from '../src/layout.mjs';
 import { honbunText, honbunCount, HONBUN_MIN, jinobunCount, jinobunMeyasu } from '../scripts/honbun.mjs';
 import { douguPages } from '../src/pages/dougu.mjs';
+import { printPages, PRINT_PATH } from '../src/pages/print.mjs';
 import { hinmokuPages } from '../src/pages/hinmoku.mjs';
 import { quizPages, DOCCHI_N, SONAE_N, SONAE_KINDS, DOKO_N, NARABE_N, HINT_N } from '../src/pages/quiz.mjs';
 import { kyouPage } from '../src/pages/kyou.mjs';
@@ -387,5 +388,7 @@ test('夜 #157：/dougu/check/ に /sonae/mochidashi/ へのリンクが1つ', (
   const at = ck.indexOf(link);
   assert.ok(at > ck.indexOf('まちがえやすいところ</h2>'), '「まちがえやすいところ」より後ろ');
   assert.ok(at < ck.indexOf('出典</h2>'), '出典より前');
-  assert.ok(!douguPages({ cc, items, sources }).find((p) => p.path === '/dougu/print/')?.body.includes('href="/sonae/mochidashi/"'), '冷蔵庫に貼る紙には足さない');
+  const pr = printPages({ cc, items, sources }).find((p) => p.path === PRINT_PATH);
+  assert.ok(pr, '冷蔵庫に貼る紙のページがある');
+  assert.equal((pr.body.match(/href="\/sonae\/mochidashi\/"/g) ?? []).length, 0, '冷蔵庫に貼る紙には足さない');
 });
