@@ -5,6 +5,7 @@ import { calcHtml, CALC_JS, CALC_N, need } from '../calc.mjs';
 import { checkEntries } from '../data.mjs';
 import { sourceList } from './sonae.mjs';
 import { a8Ad } from '../a8.mjs';
+import { YOMIMONO } from './sonae-yomimono.mjs';
 
 const CHECK_JS = `(()=>{const K='machi-check-v1';let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
 const bx=[...document.querySelectorAll('.ckl input[data-k]')];
@@ -47,6 +48,8 @@ export function douguPages({ cc, items, sources }) {
   const [home, bag] = lists;
   const q = (id, nn, dd) => `${need(cc.by[id].per_day, nn, dd).toLocaleString('ja-JP')}${esc(cc.by[id].unit)}`;
   const hi = items.minaoshi.hi;
+  // 持ち出し袋と家の備蓄のちがいへ（夜 #157。名前と URL は YOMIMONO から）
+  const mochi = YOMIMONO.find((y) => y.key === 'mochidashi');
   const more = `<div class="prose">
 ${h2('しくみ')}
 <p>${esc(home.cl.name)}は${home.entries.length}品目、${esc(bag.cl.name)}は${bag.entries.length}品目です。品目は、国や自治体の資料にある備えの例から集め、ページの下に出典を並べています。</p>
@@ -61,7 +64,7 @@ ${h2('使う場面の例')}
 ${h2('まちがえやすいところ')}
 <p>水の量は、飲み水と調理の水です。トイレを流す水などの生活用水は、別の行にしてあります。</p>
 <p>主食の数は、ご飯や乾パンなど主食だけの数です。おかずになる缶詰などは、すぐ下の行で確かめます。</p>
-<p>${esc(bag.cl.name)}は、${esc(home.cl.name)}とは別にそろえます。携帯トイレが両方に出てくるのは、そのためです。</p>
+<p>${esc(bag.cl.name)}は、${esc(home.cl.name)}とは別にそろえます。携帯トイレが両方に出てくるのは、そのためです。2つのちがいは<a href="${mochi.path}">${esc(mochi.name)}</a>に。</p>
 <p>チェックはこの端末だけに残るので、家族のほかの端末で開くと、何もついていない状態に見えます。家族で見るときは、1台にまとめてつけます。</p>
 </div>`;
   const allSources = [...new Set(lists.flatMap(({ entries }) => entries.flatMap((e) => e.sources)).concat(days.sources))];

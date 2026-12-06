@@ -14,6 +14,7 @@ import { KYOU_ORDER } from '../src/kyou.mjs';
 import { page } from '../src/layout.mjs';
 import { honbunText, honbunCount, HONBUN_MIN, jinobunCount, jinobunMeyasu } from '../scripts/honbun.mjs';
 import { douguPages } from '../src/pages/dougu.mjs';
+import { printPages, PRINT_PATH } from '../src/pages/print.mjs';
 import { hinmokuPages } from '../src/pages/hinmoku.mjs';
 import { quizPages, DOCCHI_N, SONAE_N, SONAE_KINDS, DOKO_N, NARABE_N, HINT_N } from '../src/pages/quiz.mjs';
 import { kyouPage } from '../src/pages/kyou.mjs';
@@ -374,4 +375,20 @@ test('夜 #142：/sonae/rolling-stock/ に data-keep つきの /hinmoku/mizu/ �
   assert.ok(!rs.includes('data-keep href="/hinmoku/gas/"'));
   assert.ok(rs.indexOf('/hinmoku/mizu/') > rs.indexOf('配慮のいる家族の食品'));
   assert.deepEqual(runCalc(rs, '?n=2&d=7').keeps, ['/dougu/check/?n=2&d=7', '/hinmoku/mizu/?n=2&d=7', '/hinmoku/shushoku/?n=2&d=7']);
+});
+
+// 夜 #157（C-027）：/dougu/check/ の「まちがえやすいところ」から、読みもの『非常用持ち出し袋と家の備蓄のちがい』へ。1つ・名前は YOMIMONO から・出典より前
+test('夜 #157：/dougu/check/ に /sonae/mochidashi/ へのリンクが1つ', () => {
+  const ck = douguPages({ cc, items, sources }).find((p) => p.path === '/dougu/check/').body;
+  const yo = YOMIMONO.find((y) => y.key === 'mochidashi');
+  const link = `<a href="${yo.path}">${yo.name}</a>`;
+  assert.equal(yo.path, '/sonae/mochidashi/');
+  assert.equal((ck.match(/href="\/sonae\/mochidashi\/"/g) ?? []).length, 1);
+  assert.ok(ck.includes(`携帯トイレが両方に出てくるのは、そのためです。2つのちがいは${link}に。</p>`));
+  const at = ck.indexOf(link);
+  assert.ok(at > ck.indexOf('まちがえやすいところ</h2>'), '「まちがえやすいところ」より後ろ');
+  assert.ok(at < ck.indexOf('出典</h2>'), '出典より前');
+  const pr = printPages({ cc, items, sources }).find((p) => p.path === PRINT_PATH);
+  assert.ok(pr, '冷蔵庫に貼る紙のページがある');
+  assert.equal((pr.body.match(/href="\/sonae\/mochidashi\/"/g) ?? []).length, 0, '冷蔵庫に貼る紙には足さない');
 });
