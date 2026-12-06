@@ -14,6 +14,7 @@ import { KYOU_ORDER } from '../src/kyou.mjs';
 import { page } from '../src/layout.mjs';
 import { honbunText, honbunCount, HONBUN_MIN, jinobunCount, jinobunMeyasu } from '../scripts/honbun.mjs';
 import { douguPages } from '../src/pages/dougu.mjs';
+import { allYomimono } from '../src/pages/sonae-yomimono.mjs';
 import { printPages, PRINT_PATH } from '../src/pages/print.mjs';
 import { hinmokuPages } from '../src/pages/hinmoku.mjs';
 import { quizPages, DOCCHI_N, SONAE_N, SONAE_KINDS, DOKO_N, NARABE_N, HINT_N } from '../src/pages/quiz.mjs';
@@ -333,6 +334,16 @@ test('夜 #149：/sonae/bichiku/ に data-keep つきの /dougu/karte/ へのリ
   assert.ok(bk.includes(`この人数でチェックリストを見る</a><br>${link}`));
   assert.ok(bk.indexOf(link) < bk.indexOf('yohairyo'));
   assert.ok(runCalc(bk, '?n=2&d=7').keeps.includes('/dougu/karte/?n=2&d=7'));
+});
+
+// 夜 #159（C-026・C-027）：/sonae/bichiku/ の「めやすが2つある理由」から、読みもの『世帯の人数と備蓄の量』へ。1つ・その節の中
+test('夜 #159：/sonae/bichiku/ に /sonae/setai-ninzu/ へのリンクが1つ・「めやすが2つある理由」の節の中', () => {
+  const bk = sonaePages({ cc, items, sources }).find((p) => p.path === '/sonae/bichiku/').body;
+  const setai = allYomimono().find((y) => y.key === 'setaininzu');
+  assert.equal((bk.match(/href="\/sonae\/setai-ninzu\/"/g) ?? []).length, 1);
+  const at = bk.indexOf('href="/sonae/setai-ninzu/"');
+  assert.ok(bk.includes(`<a href="/sonae/setai-ninzu/">${setai.name}</a>に。</p>`));
+  assert.ok(at > bk.indexOf('めやすが2つある理由') && at < bk.indexOf('まちがえやすいところ'));
 });
 
 // 夜 #153（C-026・C-027）：/sonae/keitai-toilet/ のいちばん下のチェックリストの行にも、同じ人数と日数で防災カルテへ。1つ・チェックリストのすぐ後ろ・A8 の広告より前
