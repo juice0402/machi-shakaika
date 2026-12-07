@@ -420,7 +420,7 @@
 - マージ：する
 - 足した：育てる山の補充（自動・2026-12-01）
 
-### [ ] 年に2回の備えの見直し（/sonae/minaoshi/）の「見直す日を決める」から、備えのごよみ（カレンダーの購読）へ
+### [x] 年に2回の備えの見直し（/sonae/minaoshi/）の「見直す日を決める」から、備えのごよみ（カレンダーの購読）へ（#162）
 - やること：読みもの /sonae/minaoshi/（`src/pages/sonae-yomimono.mjs` の path '/sonae/minaoshi/' の body）の「見直す日を決める」の節の2つめの段落（「…${hi.bichiku}に期限を見る例で書きます。」）の次に、`<p>見る日を忘れないように、半月ごとの見直しの予定を<a href="/koyomi/">備えのごよみ</a>からカレンダーに入れておけます。</p>` を足す。リンクの文「備えのごよみ」は `src/koyomi.mjs` の `koyomiLine` と同じ言葉。表・計算カード・ほかの節とリンク・末尾の「品目と道具」・出典・説明文（description）・RSS は変えない
 - できあがりの条件：`npm run check` が緑（`ALLOW_MISSING_HINAN_LIST=1 npm run check`）。tests/sonae-yomimono.test.mjs に1つ足す（`yomimonoPages({ cc, items, sources })` の今の形をまねる）：/sonae/minaoshi/ に `href="/koyomi/"` が1つ・「見直す日を決める」の h2 より後ろで次の h2（${hi.bousai}に量を数える）より前・ほかの読みもの（YOMIMONO のほかの10本）の body には /koyomi/ へのリンクがない。「読みものの末尾」のテストは変えずに通る。スマホ 390×660 の1画面めは今と同じ（main のビルドと画素までくらべる）。`node scripts/honbun.mjs dist --pages` の /sonae/minaoshi/ の地の文が今より減らない。足した所のスクショ（スマホとパソコン）を並べて1枚で PR に
 - 決まったこと：連絡 C-016（10/30）の楽しさの7つの②「呼び戻せる入口（ホーム画面・カレンダーの購読・RSS。運営の SNS 発信はしない）」（claude/common-tasks.md）。備えのごよみとカレンダーの購読は連絡 C-025 案B（11/6 しょーくん・引き継ぎ claude/machi-handoff.md「大事な決めごと」の買いに来る理由。#65 で公開）。/sonae/minaoshi/ の見直しの日（9/1 と 11/19）は、/sonae/minaoshi/ を作る関数の中のコメントに「備えのごよみ（data/koyomi.yml）の2つのテーマと同じ割りふり」とある。12/1 の補充で main（52f55db）のビルドを数えたら、/koyomi/ に入ってくるサイトの中のリンクはトップ・/sonae/・その日の「いまの備え」の1行が出る品目ページだけで、/sonae/minaoshi/ からはなかった。/koyomi/ の購読は「半月ごとの始まりの日に、1日の予定が入ります」（src/pages/koyomi.mjs の1画面めの note）で、通知はつけていない（同じページのよくある問い）。連絡 C-027 の「決まりは続く」（claude/common-tasks-done.md）。連絡 C-028 の「してよいこと」（1回1つの小さな足し・サイトの中のつなぎ）に当たる
