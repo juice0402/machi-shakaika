@@ -76,6 +76,7 @@ export function sonaePages({ cc, items, sources, munis = readMunis() }) {
   const rei = machiRei(munis);
   const gas = by.gas;
   const link = (c) => `<a href="${c.url}">${esc(c.name)}</a>`;
+  const setai = allYomimono().find((y) => y.key === 'setaininzu'); // 夜 #159：/sonae/bichiku/ の「めやすが2つある理由」から
   const w = by.mizu.per_day;
   const m = by.shushoku.per_day;
   const t = by['keitai-toilet'].per_day;
@@ -146,7 +147,7 @@ ${h2('高齢の家族や小さな子どもがいる家', 'yohairyo')}
 <p>ミルクや介護食品などは<a href="/sonae/akachan-koureisha/">赤ちゃん・高齢の家族がいる家の備え</a>に。</p>
 ${h2('めやすが2つある理由')}
 <p>最低${days.min}日分と、できれば${days.better}日分の2つのめやすがあるのは、災害の大きさで想定がちがうためです。宮城県と首相官邸の案内は、飲み水を${days.min}日分とし、大きな災害では1週間分としています。広島市は携帯トイレを${t}回×家族の人数×${days.min}日分で数え、できれば1週間分としています。</p>
-<p>いちばん少ない${days.min}日分でも、4人家族なら水は${need(w, 4, days.min)}L、携帯トイレは${need(t, 4, days.min)}回分になります。はじめから${days.better}日分をそろえられなくても、${days.min}日分を先に置き、置き場所ができたら足していく順番で考えられます。</p>
+<p>いちばん少ない${days.min}日分でも、4人家族なら水は${need(w, 4, days.min)}L、携帯トイレは${need(t, 4, days.min)}回分になります。はじめから${days.better}日分をそろえられなくても、${days.min}日分を先に置き、置き場所ができたら足していく順番で考えられます。家族の人数で量がどう変わるかは<a href="${setai.path}">${esc(setai.name)}</a>に。</p>
 ${h2('まちがえやすいところ')}
 <p>水の${w}Lは、飲む水と調理の水を合わせた量です。トイレを流す水や体をふく水は入っていません。生活用水は飲み水とは別に要ると、宮城県と首相官邸の案内にも書かれています。</p>
 <p>首相官邸の備蓄の例では、非常食としてご飯や缶詰、乾パンが挙がっています。東京消防庁も、食料品は1人${days.min}日分程度を備えとしています。</p>
