@@ -43,8 +43,11 @@ test('読みもの：本文の数字は items.yml とそこから計算したも
   const hr = Object.values(hc.areas);
   const hb = items.hinanbasho;
   const hinan = new Set([hr.reduce((s, r) => s + r[0], 0), hr.reduce((s, r) => s + r[1], 0), hr.length, hb.shurui.length, ...hm.checked.split('-').map(Number), ...hb.seido.match(/\d+/g).map(Number)]);
+  // 一戸建ての家の備え：国勢調査の一戸建て・共同住宅の割合（小数1けた）と、items.yml の ikkodate の年
+  const ik = items.ikkodate;
+  const ikko = new Set([...dec((zz.ikkodate / zz.housed) * 100), ...dec((zz.kyodo / zz.housed) * 100), 50, ...[ik.kyutaishin, ik.kyutaishin_wa].flatMap((d) => d.match(/\d+/g).map(Number))]);
   for (const p of pages) {
-    const ok = (n) => allowed.has(n) || (p.path === '/sonae/setai-ninzu/' && setai.has(n)) || (p.path === '/sonae/hinanbasho/' && hinan.has(n));
+    const ok = (n) => allowed.has(n) || (p.path === '/sonae/setai-ninzu/' && setai.has(n)) || (p.path === '/sonae/hinanbasho/' && hinan.has(n)) || (p.path === '/sonae/ikkodate/' && ikko.has(n));
     const nums = (text(p.body).replace(/(\d),(\d)/g, '$1$2').replace(/（\d{4}年\d{1,2}月\d{1,2}日確認）/g, '').replace(/（\d{4}年\d{1,2}月\d{1,2}日現在・\d{4}年\d{1,2}月\d{1,2}日公表）/g, '').replace(/令和\d+年/g, '').match(/\d+/g) ?? []).map(Number);
     assert.ok(nums.length >= 3, p.path);
     for (const n of nums) assert.ok(ok(n), `${p.path}：${n} は items.yml にない数字`);
