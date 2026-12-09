@@ -56,12 +56,17 @@ function shopList(list, fetchedAt) {
 
 // 品目ページの自前の中身（楽天の商品より上。夜 #47）：早見表・量の中身・置き場所と入れかえ
 //   数字は items.yml から（per_day・days・yohairyo_days・example・kitaku.dengon）。出典は sources.yml の id で書き、ページの下に並べる
-//   早見表は per_day のある品目だけ。家族の人数での数え方を確かめていない品目は、出典の例だけ
+//   早見表は per_day のある品目だけ。1人1週間当たりの数（per_person_week）は人数の表。家族の人数での数え方を確かめていない品目は、出典の例だけ
 //   リンクはサイトの中だけ（楽天以外へのリンクを置かない）
 const PEOPLE = [1, 2, 3, 4, 5, 6];
 function hayami(it, cols) {
   const rows = PEOPLE.map((n) => `<tr><td>${n}人</td>${cols.map((d) => `<td>${fmt(need(it.per_day, n, d))}${esc(it.unit)}</td>`).join('')}</tr>`).join('');
   return `<table class="tbl"><thead><tr><th>人数</th>${cols.map((d) => `<th>${d}日分</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+// 1人1週間当たりの数（per_person_week・example_qty）に人数をかけた表（gas。日数では割らない）
+function weekTable(it) {
+  const rows = PEOPLE.map((n) => `<tr><td>${n}人</td><td>${it.example_qty * n}${esc(it.unit)}</td></tr>`).join('');
+  return `<table class="tbl"><thead><tr><th>人数</th><th>1週間分</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 // 品目ごとの文。返すのは { html, src: ページの下に足す出典の id }
@@ -168,9 +173,10 @@ ${h2('まちがえやすいところ')}
       afterSrc: ['chiba-zaitaku', 'shinagawa-toilet', 'tokyo-bichiku-toilet', 'fukushima-ooyuki', 'bousai-kitaku'],
     },
     gas: {
-      src: ['hepco-saigai', 'hokkaido-gas-teiden', 'caa-hakkaden', 'maff-shuno', 'maff-tanshin'],
+      src: ['maff-gas', 'hepco-saigai', 'hokkaido-gas-teiden', 'caa-hakkaden', 'maff-shuno', 'maff-tanshin'],
       html: `${h2('出典の例')}
-<p>上の数は、${pub('maff-sonae')}が示す大人1人の例です。家族の人数での数え方は出典で確かめていないので、このページは例の数だけを出しています。何本要るかは、家で何に使うかで変わります。</p>
+<p>上の数は、${pub('maff-sonae')}が示す大人1人の例です。${pub('maff-gas')}のストックガイドには、1人1週間当たり約${it.example_qty}${esc(it.unit)}とあります。人数をかけた1週間分を表にしました。何本要るかは、家で何に使うかでも変わります。</p>
+${weekTable(it)}
 ${h2('使う場面')}
 <p>停電するとIHは使えません。カセットコンロを使うときの換気の注意は、${pub('hepco-saigai')}の災害の備えのページにあります。</p>
 <p>ガスの給湯器や暖房機の中にも、電気がないと動かないものがあります。${pub('hokkaido-gas-teiden')}のページにある注意です。冬の停電は<a href="/sonae/fuyu-teiden/">冬の停電と寒さの備え</a>に。</p>
@@ -179,6 +185,7 @@ ${h2('使うときの注意')}
 <p>コンロを並べて使わないこと、大きな調理器具をのせないことは、${pub('caa-hakkaden')}の注意です。ボンベは正しくつけます。</p>
 ${h2('置き場所と入れかえ')}
 <p>${pub('maff-shuno')}のストックガイドには、コンロとボンベを同じ場所に置く例があります。単身者向けのガイドには、コンロをケースに入れて立てて置く方法もあります。</p>
+<p>使用期限のめやすは、ボンベが${esc(it.kigen_bombe)}、コンロが${esc(it.kigen_konro)}です。${pub('maff-gas')}のガイドにある数で、製品に書かれた期限でも確かめます。</p>
 ${kigen('ボンベの期限', '水や主食の期限とあわせて、1つの一覧で見られます。')}`,
       after: `${h2('えらび方の目安')}
 <p>ボンベの本数は、何に使うかで変わります。例の${it.example_qty}本は、大人1人の1週間分の例です。</p>
@@ -259,7 +266,8 @@ ${h2('まちがえやすいところ')}
 // 入口（/hinmoku/）の文：棚の品目の数え方と、items.yml の数字での例
 function shelfText(list, items, saigai) {
   const calc = list.filter((it) => it.calc);
-  const ex = list.filter((it) => !it.calc && it.example_qty);
+  const wk = list.filter((it) => !it.calc && it.example_qty && it.per_person_week);
+  const ex = list.filter((it) => !it.calc && it.example_qty && !it.per_person_week);
   const none = list.filter((it) => !it.calc && !it.example_qty);
   const by = Object.fromEntries(list.map((it) => [it.id, it]));
   const { better } = items.days;
@@ -269,6 +277,7 @@ function shelfText(list, items, saigai) {
   return `<div class="prose">
 ${h2('しくみ')}
 <p>品目は${list.length}つです。${calc.map((it) => esc(it.name)).join('・')}の${calc.length}品目は、1人1日の量に人数と日数をかけて量を出します。</p>
+${wk.length ? `<p>${nm(wk)}は、出典にある1人1週間当たりの数に人数をかけて、1週間分を出しています。出典の単位が1週間なので、3日分などには割りません。</p>` : ''}
 ${ex.length ? `<p>${nm(ex)}は、家族の人数での数え方を出典で確かめていません。そのため、出典にある大人1人の例だけを出しています。</p>` : ''}
 ${none.length ? `<p>${nm(none)}は、目安の数を公的な資料で確かめていないので、数を出していません。どの資料の備えの例に入っているかを書いています。</p>` : ''}
 ${h2('例')}

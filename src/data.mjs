@@ -60,6 +60,7 @@ export function checkItems(items, src) {
     if (it.hinmoku) {
       if (!it.page) errors.push(`${at}: 品目ページの名前（page）がありません`);
       if (!it.sources?.length) errors.push(`${at}: 品目ページに出典がありません`);
+      if (it.per_person_week && !(it.example_qty > 0)) errors.push(`${at}: per_person_week なのに example_qty がありません`);
       if (!it.calc && !it.example_qty && !it.page_note) errors.push(`${at}: 品目ページに出す量のめやす（example_qty か page_note）がありません`);
       const sh = it.shop;
       if (!Array.isArray(sh?.keywords) || !sh.keywords.length || !Array.isArray(sh?.must) || !sh.must.length) errors.push(`${at}: shop の keywords と must がありません`);

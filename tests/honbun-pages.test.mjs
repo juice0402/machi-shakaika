@@ -92,16 +92,36 @@ test('品目：早見表は per_day のある品目だけ。数字は items.yml 
   for (const it of items.items.filter((x) => x.hinmoku)) {
     const p = pages.find((x) => x.path === `/hinmoku/${it.id}/`);
     const hasTable = /<table class="tbl">/.test(p.body);
-    assert.equal(hasTable, Boolean(it.calc && it.per_day), it.id);
-    if (hasTable) {
+    assert.equal(hasTable, Boolean((it.calc && it.per_day) || it.per_person_week), it.id);
+    if (hasTable && it.calc) {
       for (const n of [1, 6]) for (const d of [...items.days.choices, y]) assert.ok(p.body.includes(`>${need(it.per_day, n, d).toLocaleString('ja-JP')}${it.unit}<`), `${it.id} ${n}人${d}日`);
     }
   }
-  // 出典の例しかない品目（gas）は、例の数だけ（人数でかけた数を出さない）
+  // gas は1人1週間当たりの本数（maff-gas）に人数をかけた1〜6人の1週間分の表（夜 #169）
   const gas = items.items.find((x) => x.id === 'gas');
+  assert.equal(gas.per_person_week, true);
+  assert.ok(gas.sources.includes('maff-gas'));
   const g = pages.find((x) => x.path === '/hinmoku/gas/');
   assert.ok(g.body.includes(`${gas.example_qty}${gas.unit}`));
-  for (const n of [2, 3, 4]) assert.ok(!g.body.includes(`${gas.example_qty * n}${gas.unit}`), `gas ${n}人分`);
+  const from = g.body.indexOf('出典の例</h2>');
+  const to = g.body.indexOf('使う場面</h2>');
+  assert.ok(from > 0 && to > from, 'gas：出典の例と使う場面の h2');
+  const sec = g.body.slice(from, to);
+  assert.ok(sec.includes('<th>1週間分</th>'));
+  for (const n of [1, 2, 3, 4, 5, 6]) {
+    const v = `<td>${n}人</td><td>${gas.example_qty * n}${gas.unit}</td>`;
+    assert.ok(sec.includes(v), `gas ${n}人分`);
+    assert.equal(g.body.indexOf(v), g.body.lastIndexOf(v));
+  }
+  assert.ok(sec.includes(`約${gas.example_qty}${gas.unit}`), '「約」を表の上の文に残す');
+  assert.ok(!g.body.includes('確かめていない'));
+  assert.ok(g.body.includes(`ボンベが${gas.kigen_bombe}`) && g.body.includes(`コンロが${gas.kigen_konro}`));
+  assert.equal(gas.kigen_bombe, '約7年');
+  assert.equal(gas.kigen_konro, '約10年');
+  const maffGas = sources.sources.find((x) => x.id === 'maff-gas');
+  assert.ok(maffGas && g.body.includes(maffGas.title), 'gas：maff-gas が出典に並ぶ');
+  const top = pages.find((x) => x.path === '/hinmoku/');
+  assert.ok(!top.body.includes('数え方を出典で確かめていません'));
   // 災害時モードでも同じ中身（楽天の文は外す）
   const off = hinmokuPages({ items, sources, products: null, saigai: true }).find((x) => x.path === '/hinmoku/');
   assert.ok(!/楽天/.test(off.body));
