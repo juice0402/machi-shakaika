@@ -6,6 +6,7 @@ import { page } from '../src/layout.mjs';
 import { sonaePages } from '../src/pages/sonae.mjs';
 import { fuyuTeidenPages, checkFuyu } from '../src/pages/sonae-fuyu.mjs';
 import { SAIGAI_BAR } from '../src/mode.mjs';
+import { YOMIMONO } from '../src/pages/sonae-yomimono.mjs';
 
 const items = readYaml('items.yml');
 const sources = readYaml('sources.yml');
@@ -64,7 +65,7 @@ test('冬の停電：説明文は80〜120文字、題・URL・出典の形', () 
   assert.ok(fuyu.body.includes('2026年10月26日確認'));
 });
 
-test('冬の停電：商品は並べず、リンクは品目ページ・計算・チェックリストだけ。使わない言葉・絵文字なし', () => {
+test('冬の停電：商品は並べず、品目ページへのリンクは品目のあるものだけ。計算とチェックリストへも。使わない言葉・絵文字なし', () => {
   const hinmoku = new Set(items.items.filter((x) => x.hinmoku).map((x) => x.id));
   const hrefs = [...fuyu.body.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
   for (const h of hrefs) {
@@ -78,6 +79,23 @@ test('冬の停電：商品は並べず、リンクは品目ページ・計算�
   const cites = fuyu.body.replace(/<cite>[\s\S]*?<\/cite>/g, '');
   for (const w of ['今すぐ', '手遅れ', 'しましょう', 'ぜひ', '便利', '簡単', '安心', 'おすすめ', 'ポイント', 'コツ', '——']) assert.ok(!text(cites).includes(w), w);
   assert.ok(!/\p{Extended_Pictographic}/u.test(shown));
+});
+
+test('冬の停電：「火と発電機の注意」の下に、火事の備えへの1行（計算と品目・A8 の広告より前）', () => {
+  const b = fuyu.body;
+  const link = '<a href="/sonae/kasai/">';
+  assert.equal(b.split('href="/sonae/kasai/"').length - 1, 1);
+  const at = b.indexOf(link);
+  const cau = b.indexOf('火と発電機の注意</h2>');
+  const calc = b.indexOf('計算と品目</h2>');
+  const pr = b.indexOf('<p class="pr">');
+  assert.ok(cau > 0 && calc > 0 && pr > 0);
+  assert.ok(cau < at && at < calc && at < pr, '「火と発電機の注意」の後ろ・「計算と品目」と広告の前');
+  assert.ok(b.indexOf('</ul>', cau) < at, '注意の箇条書きの外');
+  const kasai = YOMIMONO.find((y) => y.key === 'kasai');
+  assert.equal(kasai.path, '/sonae/kasai/');
+  assert.ok(b.includes(`${link}${kasai.name}</a>`), '名前が YOMIMONO の kasai と同じ');
+  assert.equal((b.slice(cau, calc).match(/<li>/g) ?? []).length, 4, '注意は4行のまま');
 });
 
 test('冬の停電：/sonae/ の棚の「災害の前に」に入口がある。災害時モードでも壊れない', () => {
