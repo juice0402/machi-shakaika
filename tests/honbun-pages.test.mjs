@@ -24,6 +24,7 @@ import { kigenPages, KIGEN_NOTICE_DAYS } from '../src/pages/kigen.mjs';
 import { sonaePages } from '../src/pages/sonae.mjs';
 import { YOMIMONO } from '../src/pages/sonae-yomimono.mjs';
 import { topPage } from '../src/pages/top.mjs';
+import { koyomiPick, koyomiLine } from '../src/koyomi.mjs';
 
 const items = readYaml('items.yml');
 const sources = readYaml('sources.yml');
@@ -402,4 +403,22 @@ test('夜 #157：/dougu/check/ に /sonae/mochidashi/ へのリンクが1つ', (
   const pr = printPages({ cc, items, sources }).find((p) => p.path === PRINT_PATH);
   assert.ok(pr, '冷蔵庫に貼る紙のページがある');
   assert.equal((pr.body.match(/href="\/sonae\/mochidashi\/"/g) ?? []).length, 0, '冷蔵庫に貼る紙には足さない');
+});
+
+// 夜 #167（C-026）：/dougu/kigen/ の「使う場面の例」から、読みもの『年に2回の備えの見直し』へ。1つ・名前は YOMIMONO から・よくある問いより前
+test('夜 #167：/dougu/kigen/ に /sonae/minaoshi/ へのリンクが1つ', () => {
+  const yo = YOMIMONO.find((y) => y.key === 'minaoshi');
+  const link = `<a href="${yo.path}">${yo.name}</a>`;
+  assert.equal(yo.path, '/sonae/minaoshi/');
+  const cur = koyomiPick(readYaml('koyomi.yml').periods, '2026-11-20');
+  const ima = koyomiLine(cur, items);
+  assert.ok(ima.includes('class="ima"'), '「いまの備え」の1行がある');
+  for (const [label, [kg]] of [['ふだん', kigenPages({ items })], ['いまの備えあり', kigenPages({ items, ima })]]) {
+    const b = kg.body;
+    assert.equal((b.match(/href="\/sonae\/minaoshi\/"/g) ?? []).length, 1, label);
+    assert.ok(b.includes(`使った分を買い足します。見直す日の決め方は${link}に。</p>`), label);
+    const at = b.indexOf(link);
+    assert.ok(at > b.indexOf('使う場面の例</h2>'), `${label}：「使う場面の例」より後ろ`);
+    assert.ok(at < b.indexOf('よくある問い</h2>'), `${label}：「よくある問い」より前`);
+  }
 });
