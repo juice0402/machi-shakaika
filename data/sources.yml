@@ -185,6 +185,14 @@ sources:
     checked: 2026-10-27
     about: 周りの災害の危険が少なく、家が壊れておらず室内が使えるときは家で過ごす在宅避難。携帯トイレ1人1日5個・飲料水1人1日3L・食料・カセットコンロとボンベ・照明・ポータブル電源やモバイルバッテリー。7日分以上が目安。感震ブレーカー。2026年9月3日更新
 
+  - id: mlit-taishin
+    kind: sonae
+    publisher: 国土交通省
+    title: 住宅・建築物の耐震化について
+    url: https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_fr_000043.html
+    checked: 2026-12-08
+    about: 昭和56年以前の旧耐震基準の建物は耐震性が不十分なものが多い。耐震診断をして、結果で改修か建替え。国と地方公共団体の支援制度と問い合わせ窓口。国土交通省は個別の住宅の診断や改修を直接はしないので、不審な訪問に注意
+
   - id: hiroshima-toilet
     kind: sonae
     publisher: 広島市
