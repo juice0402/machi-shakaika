@@ -137,3 +137,14 @@ test('読みものの末尾：同じ group のほかの読みもの（4つまで
   }
   assert.ok(tail(items, 'jishin').includes('href="/sonae/fuyu-teiden/"'));
 });
+
+test('年に2回の備えの見直し：「見直す日を決める」の節にだけ備えのごよみへのリンク', () => {
+  const hi = items.minaoshi.hi;
+  const m = pages.find((p) => p.path === '/sonae/minaoshi/');
+  assert.equal((m.body.match(/href="\/koyomi\/"/g) ?? []).length, 1);
+  const iLink = m.body.indexOf('href="/koyomi/"');
+  const iSec = m.body.indexOf('見直す日を決める</h2>');
+  const iNext = m.body.indexOf(`${hi.bousai}に量を数える</h2>`);
+  assert.ok(iSec > 0 && iSec < iLink && iLink < iNext);
+  for (const p of pages.filter((x) => x.path !== '/sonae/minaoshi/')) assert.ok(!p.body.includes('href="/koyomi/"'), p.path);
+});
