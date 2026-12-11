@@ -438,7 +438,7 @@
 - マージ：する
 - 足した：育てる山の補充（自動・2026-12-01）
 
-### [ ] 期限メモ（/dougu/kigen/）の「使う場面の例」から、年に2回の備えの見直しへ
+### [x] 期限メモ（/dougu/kigen/）の「使う場面の例」から、年に2回の備えの見直しへ（#167）
 - やること：/dougu/kigen/（`src/pages/kigen.mjs` の `more()`）の「使う場面の例」の2つめの段落（「家族で備えを見直す日には、並んだ順に上から確かめます。…使った分を買い足します。」）の最後に、`見直す日の決め方は<a href="/sonae/minaoshi/">年に2回の備えの見直し</a>に。` を足す（/dougu/check/ の「使う場面の例」の「見直しの流れは<a href="/sonae/minaoshi/">年に2回の備えの見直し</a>に。」と同じ形）。リンクの名前と URL は `src/pages/sonae-yomimono.mjs` の `YOMIMONO` の key 'minaoshi' から入れる（kigen.mjs に `import { YOMIMONO } from './sonae-yomimono.mjs';` を1行足す）。入力の欄・一覧・「このメモを残す」・「いまの備え」の1行・ほかの段落・よくある問い・「あわせて」・説明文は変えない
 - できあがりの条件：`npm run check` が緑（`ALLOW_MISSING_HINAN_LIST=1 npm run check`）。tests/honbun-pages.test.mjs に1つ足す（`const [kg] = kigenPages({ items });` の今の形をまねる）：/dougu/kigen/ に `href="/sonae/minaoshi/"` が1つ・名前が `YOMIMONO` の 'minaoshi' と同じ・「使う場面の例」の h2 より後ろで「よくある問い」の h2 より前。`kigenPages({ items, ima: … })`（「いまの備え」の1行があるとき）でも1つ。スマホ 390×660 の1画面めは今と同じ（main のビルドと画素までくらべる）。`node scripts/honbun.mjs dist --pages` の /dougu/kigen/ の地の文が今より減らない。足した所のスクショ（スマホとパソコン）を並べて1枚で PR に
 - 決まったこと：連絡 C-026（11/6）のやること2「答えのページと読みものを相互にリンクする」（claude/common-tasks.md）と連絡 C-027 の「決まりは続く」（claude/common-tasks-done.md）。12/1 の補充で main（52f55db）のビルドを数えたら、読みもの『年に2回の備えの見直し』は「${hi.bichiku}に期限を見る」の節で期限メモへ進めるのに、/dougu/kigen/ から読みものへの道がなかった（/dougu/check/ からはある）。期限メモの「使う場面の例」は「家族で備えを見直す日には」と見直しの日のことを書いている。期限メモは端末の中だけに残す（送らない・CLAUDE.md「利用者のデータを集めない」）。連絡 C-028 の「してよいこと」（1回1つの小さな足し・サイトの中のつなぎ）に当たり、machi はくらべ役で作りを大きく変えない（連絡 C-028）
