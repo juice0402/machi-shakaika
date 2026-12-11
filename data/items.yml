@@ -178,13 +178,16 @@ items:
     page: カセットコンロとボンベ
     example_text: 農林水産省の大人1人1週間の例では、ボンベ
     example_qty: 6
+    per_person_week: true   # example_qty は1人1週間当たりの本数（maff-gas）。品目ページの人数の表はこれに人数をかける（数はここの1か所だけ）
+    kigen_bombe: 約7年      # 使用期限のめやす（maff-gas の言い方のまま）
+    kigen_konro: 約10年
     shop:
       keywords: [カセットボンベ, カセットコンロ]
       must: [カセット]
       also: [ボンベ, コンロ, ガス]
       ng: [テーブル, カバー, 収納]
-    sources: [maff-sonae]
-    about: 農林水産省の大人1人1週間の例にボンベ6本。家族の人数での数え方は出典で確かめていないので、品目ページは例の数だけ出す
+    sources: [maff-sonae, maff-gas]
+    about: 1人1週間当たりの本数（maff-gas）なので人数をかけてよい。品目ページは1〜6人の1週間分の表を出す（日数では割らない）
 
   - id: light
     name: ライト

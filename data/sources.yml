@@ -233,6 +233,14 @@ sources:
     checked: 2026-10-27
     about: 食品はキッチンに置かなくてよく、ひとり暮らしでもクローゼットのすき間やベッドの下を使って置ける。収納を兼ねる家具、カセットコンロはケースに入れて立てて置く
 
+  - id: maff-gas
+    kind: sonae
+    publisher: 農林水産省
+    title: 災害時に備えた食品ストックガイド（7）
+    url: https://www.maff.go.jp/j/zyukyu/foodstock/chapter07.html
+    checked: 2026-12-10
+    about: 1人／1週間当たり、カセットボンベ約6本の備蓄が必要。使用期限にご注意（ボンベ：約7年、コンロ：約10年）
+
   - id: maff-shuno
     kind: sonae
     publisher: 農林水産省
