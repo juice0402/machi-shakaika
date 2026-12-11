@@ -315,6 +315,14 @@ sources:
     checked: 2026-11-09
     about: 種類・銘柄・新旧のちがう電池をまぜない（発熱・液漏れ・破裂）。むき出しでまぜて置かず、包装のままかケースに。交換のときばねなどで外装を傷つけてショートした事故。外装に傷のある電池は使わない。捨てるときはプラス極とマイナス極をテープで絶縁。2015年4月28日
 
+  - id: izumi-lantern
+    kind: sonae
+    publisher: 横浜市泉区
+    title: アウトドア防災プログラム ４
+    url: https://www.city.yokohama.lg.jp/izumi/bosai_bohan/saigai/gakushu-contents.files/lanthanum.pdf
+    checked: 2026-12-11
+    about: 懐中電灯は部屋全体を明るくするのが難しく、食事など日常生活の明かりには不向き。停電の対策には LED ランタンの備蓄が有効。数を確保できないときは、懐中電灯やスマートフォンのライトに水を入れた透明のペットボトルなどを組み合わせると、部屋（12畳程度）全体に光が広がった。発行元の名前は PDF の中になく、載っているページ（泉区「学習コンテンツ」）で確かめた
+
   - id: nishinomiya-battery
     kind: sonae
     publisher: 西宮市
