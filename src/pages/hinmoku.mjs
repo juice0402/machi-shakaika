@@ -214,7 +214,10 @@ ${h2('使う場面')}
 ${h2('どの備えに入るか')}
 <p>${pub('nagasaki-mochidashi')}の例では持ち出す袋に、${pub('osaka-bichiku')}の例では家に置く備えに入っています。</p>
 <p>電池で動くライトは、予備の乾電池もあわせて置きます。乾電池の期限は<a href="${kigenHref(items, { name: '乾電池' })}">期限メモ</a>に入れられます。</p>`,
-      after: `${h2('えらび方の目安')}
+      after: `${h2('懐中電灯とランタン')}
+<p>懐中電灯だけで部屋の全体を明るくするのは、むずかしいものです。${pub('izumi-lantern')}の資料は、食事のような毎日の暮らしの明かりには向かないとしています。停電の備えとしては、LEDランタンを置いておくことが有効だと書いています。</p>
+<p>ランタンの数がそろわないときの工夫も、同じ資料にあります。懐中電灯やスマートフォンのライトに、水を入れた透明のペットボトルを組み合わせると、光が部屋に広がります。資料の試しでは、12畳ほどの部屋の全体に届いていました。</p>
+${h2('えらび方の目安')}
 <p>数の目安は確かめていないので、使う場所から考えます。停電に備える項目として、${pub('bousai-teiden')}は足元灯も挙げています。</p>
 <p>持ち出す袋と家に置く備えの、どちらの例にも入っています。袋の中に1つ、家の中に1つと、分けて置くこともできます。</p>
 <p>${pub('sapporo-yukigai')}は、停電の備えとして懐中電灯と携帯ラジオを挙げています。${pub('kantei-sonae')}の備えの例には、マッチやろうそくも入っています。</p>
@@ -229,7 +232,7 @@ ${h2('まちがえやすいところ')}
 <p>在宅避難の備えとして、${pub('chiba-zaitaku')}も照明を挙げています。</p>
 <p>停電が長くなるほど、電池の減りも進みます。予備の電池の数は、毎晩どのくらい明かりを使うかを考えて決めます。</p>
 <p>停電の備えの全体は、ストーブや毛布とあわせて<a href="/sonae/fuyu-teiden/">冬の停電と寒さの備え</a>にまとめています。</p>`,
-      afterSrc: ['sapporo-yukigai', 'tokyo-denchi', 'chiba-zaitaku', 'kantei-sonae'],
+      afterSrc: ['izumi-lantern', 'sapporo-yukigai', 'tokyo-denchi', 'chiba-zaitaku', 'kantei-sonae'],
     },
     battery: {
       src: ['osaka-bichiku', 'hepco-saigai', 'chiba-zaitaku', 'bousai-teiden', 'bousai-kitaku'],

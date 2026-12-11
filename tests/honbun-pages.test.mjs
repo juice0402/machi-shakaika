@@ -442,3 +442,25 @@ test('夜 #167：/dougu/kigen/ に /sonae/minaoshi/ へのリンクが1つ', () 
     assert.ok(at < b.indexOf('よくある問い</h2>'), `${label}：「よくある問い」より前`);
   }
 });
+
+// 夜 #172（C-029・C-026）：/hinmoku/light/ に「懐中電灯とランタン」の節。横浜市泉区の資料（izumi-lantern）だけで書く・「えらび方の目安」より前・外へのリンクなし
+test('夜 #172：/hinmoku/light/ に「懐中電灯とランタン」の節が1つ', () => {
+  const src = sources.sources.find((s) => s.id === 'izumi-lantern');
+  assert.ok(src, 'izumi-lantern が sources.yml にある');
+  {
+    const products = null;
+    const lt = hinmokuPages({ items, sources, products, saigai: false }).find((x) => x.path === '/hinmoku/light/');
+    const b = lt.body;
+    assert.equal(b.split('懐中電灯とランタン</h2>').length - 1, 1, '見出しが1つ');
+    const at = b.indexOf('懐中電灯とランタン</h2>');
+    assert.ok(at > b.indexOf('使う場面</h2>'), '「使う場面」より後ろ');
+    assert.ok(at > b.indexOf('どの備えに入るか</h2>'), '「どの備えに入るか」より後ろ');
+    const end = b.indexOf('えらび方の目安</h2>');
+    assert.ok(end > at, '「えらび方の目安」より前');
+    const sec = b.slice(at, end);
+    assert.ok(!sec.includes('<a href="http'), '節の中に外へのリンクがない');
+    assert.ok(sec.includes(src.publisher), '節で発行元を出す');
+    assert.ok(b.slice(b.lastIndexOf('出典</h2>')).includes(`${src.publisher}<cite>「${src.title}」</cite>`), 'izumi-lantern が出典に並ぶ');
+    wording({ ...lt, body: b.slice(at, end) });
+  }
+});
