@@ -299,6 +299,38 @@ sources:
     checked: 2026-11-09
     about: 汚物を入れる袋は使うたびに替える。凝固剤は便器に直接入れない（つまる原因）。使った袋は口を結んで保管袋へ。処理は自治体の方法に従う
 
+  - id: sakai-toilet-gomi
+    kind: sonae
+    publisher: 堺市
+    title: 災害時に使用した携帯トイレの捨て方
+    url: https://www.city.sakai.lg.jp/kurashi/gomi/gomi_recy/bunbetsu/news/keitaitoire_sutekata.html
+    checked: 2026-12-12
+    about: ごみ収集が止まっているあいだは家で保管し、収集が始まったら出す。便袋の空気をできるだけ抜いて口をしっかり結び、無色透明か白色半透明の別の袋に入れて二重にする。ほかの生活ごみと分け、袋に「携帯トイレ」「簡易トイレ」と書く。便袋や中身をトイレや排水口に流さない
+
+  - id: chiba-city-toilet
+    kind: sonae
+    publisher: 千葉市
+    title: 災害時のトイレ対策
+    url: https://www.city.chiba.jp/sogoseisaku/kikikanri/bosai/saigai-toilet-taisaku.html
+    checked: 2026-12-12
+    about: 千葉市では携帯トイレ（使い捨て簡易トイレ）は可燃ごみとして捨てられる
+
+  - id: shinjuku-toilet
+    kind: sonae
+    publisher: 新宿区
+    title: 在宅避難を想定して災害時のトイレ問題に備えましょう！
+    url: https://www.city.shinjuku.lg.jp/anzen/kikikanri01_000001_00199.html
+    checked: 2026-12-12
+    about: 災害時は、凝固剤などで固めた汚物（携帯トイレ）を区が可燃ごみとして集める。別の袋に入れて携帯トイレと分かるようにし、ほかの可燃ごみと分けて出す。固めた汚物はトイレや下水に流さない
+
+  - id: koto-toilet
+    kind: sonae
+    publisher: 江東区
+    title: 携帯トイレとトイレガイドブック配布のご案内
+    url: https://www.city.koto.lg.jp/bosai-top/documents/20260804170556.pdf
+    checked: 2026-12-12
+    about: 災害時に使ったものは、収集が始まるまで各家庭でほかの生活ごみと分けて保管する。始まったあとは腐敗性の燃やすごみとして優先して集められる
+
   - id: nite-bombe
     kind: sonae
     publisher: 製品評価技術基盤機構（NITE）
