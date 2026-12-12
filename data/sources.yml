@@ -230,7 +230,7 @@ sources:
     publisher: 農林水産省
     title: 要配慮者と単身者の 食品ストックガイド
     url: https://www.maff.go.jp/j/pr/aff/2603/spe1_02.html
-    checked: 2026-10-27
+    checked: 2026-12-12
     about: 食品はキッチンに置かなくてよく、ひとり暮らしでもクローゼットのすき間やベッドの下を使って置ける。収納を兼ねる家具、カセットコンロはケースに入れて立てて置く
 
   - id: maff-gas
@@ -541,6 +541,22 @@ sources:
     url: https://www.keishicho.metro.tokyo.lg.jp/kurashi/saigai/jishin/message_service.html
     checked: 2026-11-21
     about: 171の録音と再生の手順。録音は30秒以内。体験利用日。web171・携帯各社の伝言板・SNSなど複数の安否確認方法を家族で確認しておく
+
+  - id: bunkyo-youshien
+    kind: sonae
+    publisher: 文京区
+    title: 避難行動要支援者名簿登録制度
+    url: https://www.city.bunkyo.lg.jp/b009/p000035.html
+    checked: 2026-12-12
+    about: 災害対策基本法の改正で区市町村に名簿の作成が義務づけられた。65歳以上の単身世帯や高齢者のみの世帯は手上げで登録でき、平常時から区民防災組織等へ情報を出すことに同意するのが条件。避難支援以外には使わない
+
+  - id: ota-youshien
+    kind: sonae
+    publisher: 大田区
+    title: 避難行動要支援者名簿
+    url: https://www.city.ota.tokyo.jp/seikatsu/fukushi/hinan-koudou-shien-list.html
+    checked: 2026-12-12
+    about: 本人の同意にもとづいて作る名簿。本人の申請が要る。平常時は地区の消防署・警察署・民生委員児童委員・自治会町会に渡り、見守りや訓練の案内に使う。65歳以上の登録者は地域包括支援センターも区と情報を共有する
 
   # ---------- 避難場所データ ----------
   - id: gsi-hinanbasho
