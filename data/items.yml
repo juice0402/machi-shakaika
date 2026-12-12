@@ -102,6 +102,10 @@ ikkodate:
   kyutaishin: 1981年5月以前     # 旧耐震基準の住宅（千葉市「在宅避難」）
   kyutaishin_wa: 昭和56年以前   # 旧耐震基準の建物（国土交通省「住宅・建築物の耐震化について」）
   sources: [mlit-taishin, tfd-jishin, chiba-zaitaku, bousai-teiden]
+# 離れて暮らす親の備え（/sonae/hanarete/。12/12）。ページに出る数字は days・mizu と keitai-toilet の per_day・yohairyo_days・renraku の dengon と taiken と、
+#   そこから計算した量、国勢調査（全国の65歳以上の人のうちひとり暮らしの割合・65歳以上の人がいる世帯の割合）だけ。新しい数字は足していない
+hanarete:
+  sources: [maff-tanshin, nerima-yohairyo, bunkyo-youshien, ota-youshien, soumu-dengon, keishicho-dengon]
 
 # 家の外の備え2本（/sonae/kuruma-taisetsu/・/sonae/kitaku-konnan/。10/28 #19）。sources はページの出典に並べる id（この順）
 #   車のページは数字を出さない（積んでおく量の目安を公的な資料で確かめていないため）
