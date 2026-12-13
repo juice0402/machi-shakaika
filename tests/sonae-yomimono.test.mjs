@@ -46,8 +46,10 @@ test('読みもの：本文の数字は items.yml とそこから計算したも
   // 一戸建ての家の備え：国勢調査の一戸建て・共同住宅の割合（小数1けた）と、items.yml の ikkodate の年
   const ik = items.ikkodate;
   const ikko = new Set([...dec((zz.ikkodate / zz.housed) * 100), ...dec((zz.kyodo / zz.housed) * 100), 50, ...[ik.kyutaishin, ik.kyutaishin_wa].flatMap((d) => d.match(/\d+/g).map(Number))]);
+  // 離れて暮らす親の備え：国勢調査の65歳以上のひとり暮らし・65歳以上の人がいる世帯の割合（小数1けた）と、1人の yohairyo_days 日分の量
+  const hana = new Set([65, ...dec((zz.single65 / zz.age65) * 100), ...dec((zz.with65 / zz.ippan) * 100), need(w, 1, y), need(t, 1, y), bottles(w, 1, y, 2)]);
   for (const p of pages) {
-    const ok = (n) => allowed.has(n) || (p.path === '/sonae/setai-ninzu/' && setai.has(n)) || (p.path === '/sonae/hinanbasho/' && hinan.has(n)) || (p.path === '/sonae/ikkodate/' && ikko.has(n));
+    const ok = (n) => allowed.has(n) || (p.path === '/sonae/setai-ninzu/' && setai.has(n)) || (p.path === '/sonae/hinanbasho/' && hinan.has(n)) || (p.path === '/sonae/ikkodate/' && ikko.has(n)) || (p.path === '/sonae/hanarete/' && hana.has(n));
     const nums = (text(p.body).replace(/(\d),(\d)/g, '$1$2').replace(/（\d{4}年\d{1,2}月\d{1,2}日確認）/g, '').replace(/（\d{4}年\d{1,2}月\d{1,2}日現在・\d{4}年\d{1,2}月\d{1,2}日公表）/g, '').replace(/令和\d+年/g, '').match(/\d+/g) ?? []).map(Number);
     assert.ok(nums.length >= 3, p.path);
     for (const n of nums) assert.ok(ok(n), `${p.path}：${n} は items.yml にない数字`);
