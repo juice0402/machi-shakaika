@@ -380,6 +380,26 @@ test('夜 #153：/sonae/keitai-toilet/ に data-keep つきの /dougu/karte/ へ
   assert.ok(!ps.find((p) => p.path === '/sonae/rolling-stock/').body.includes('href="/dougu/karte/"'));
 });
 
+// 夜 #176（C-029・C-026）：/sonae/keitai-toilet/ に「使ったあとの袋」の節。集合住宅の節のあと・いっしょに置くものの前・外へのリンクなし・出典に4つ
+test('夜 #176：/sonae/keitai-toilet/ に「使ったあとの袋」の節が1つ・出典に堺市・千葉市・新宿区・江東区', () => {
+  const kt = sonaePages({ cc, items, sources }).find((p) => p.path === '/sonae/keitai-toilet/').body;
+  const head = '使ったあとの袋</h2>';
+  assert.equal(kt.split(head).length - 1, 1);
+  const at = kt.indexOf(head);
+  const prev = kt.indexOf('マンションなど集合住宅の場合</h2>');
+  const next = kt.indexOf('いっしょに置くもの</h2>');
+  assert.ok(prev > 0 && prev < at && at < next, '集合住宅の節のあと・いっしょに置くものの前');
+  assert.ok(!kt.slice(at, next).includes('<a href="http'), '節の中に外へのリンクがない');
+  const by = new Map(sources.sources.map((s) => [s.id, s]));
+  const list = kt.slice(kt.indexOf('出典</h2>'));
+  let pos = -1;
+  for (const id of ['sakai-toilet-gomi', 'chiba-city-toilet', 'shinjuku-toilet', 'koto-toilet']) {
+    const i = list.indexOf(`href="${by.get(id).url}"`);
+    assert.ok(i > pos, `${id} が出典にこの順で並ぶ`);
+    pos = i;
+  }
+});
+
 // 夜 #104（C-026）：/sonae/keitai-toilet/ と /sonae/rolling-stock/ でも、わが家の人数の量をその場で出す。カードは1つめの段落の下・1つだけ
 test('夜 #104：携帯トイレの備え・ローリングストックに計算のカードと CALC_JS・地の文はめやす以上', () => {
   const ps = sonaePages({ cc, items, sources });
