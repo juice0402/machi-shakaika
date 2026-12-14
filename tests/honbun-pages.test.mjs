@@ -484,3 +484,24 @@ test('夜 #172：/hinmoku/light/ に「懐中電灯とランタン」の節が1�
     wording({ ...lt, body: b.slice(at, end) });
   }
 });
+
+// 夜 #181（C-029）：/hinmoku/shushoku/ に「主食のほかに足すもの」の節。農林水産省のストックガイド（3）（maff-erabikata）・「えらび方の目安」と「まちがえやすいところ」のあいだ・外へのリンクなし
+test('夜 #181：/hinmoku/shushoku/ に「主食のほかに足すもの」の節が1つ', () => {
+  const src = sources.sources.find((s) => s.id === 'maff-erabikata');
+  assert.ok(src, 'maff-erabikata が sources.yml にある');
+  const sh = hinmokuPages({ items, sources, products: null, saigai: false }).find((x) => x.path === '/hinmoku/shushoku/');
+  const b = sh.body;
+  assert.equal(b.split('主食のほかに足すもの</h2>').length - 1, 1, '見出しが1つ');
+  const at = b.indexOf('主食のほかに足すもの</h2>');
+  assert.ok(at > b.indexOf('えらび方の目安</h2>'), '「えらび方の目安」より後ろ');
+  const end = b.indexOf('まちがえやすいところ</h2>');
+  assert.ok(end > at, '「まちがえやすいところ」より前');
+  const sec = b.slice(at, end);
+  assert.ok(!sec.includes('<a href="http'), '節の中に外へのリンクがない');
+  assert.equal(sec.split('<a ').length - 1, 1, 'サイトの中のリンクは1つ');
+  assert.ok(sec.includes('<a href="/dougu/check/">チェックリスト</a>の「おかずになる缶詰など」'), 'チェックリストの行の名前');
+  assert.ok(items.checklists.some((c) => c.entries.some((r) => r.name === 'おかずになる缶詰など')), 'チェックリストに同じ名前の行がある');
+  assert.ok(sec.includes(src.publisher), '節で発行元を出す');
+  assert.ok(b.slice(b.lastIndexOf('出典</h2>')).includes(`${src.publisher}<cite>「${src.title}」</cite>`), 'maff-erabikata が出典に並ぶ');
+  wording({ ...sh, body: sec });
+});
