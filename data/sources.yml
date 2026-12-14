@@ -249,6 +249,38 @@ sources:
     checked: 2026-10-27
     about: 毎日使う食品は台所でローリングストック、たまに使うものは押し入れなど。中身が見える箱に入れて側面に期限を書く。重いものは下。入りきらない分は家のすき間に分けて置く。コンロとボンベは同じ場所
 
+  - id: minato-kusuri
+    kind: sonae
+    publisher: 港区
+    title: 災害時のためにお薬を備えましょう
+    url: https://www.city.minato.tokyo.jp/imuyakuji/saigaijiokusuri.html
+    checked: 2026-12-15
+    about: 持病の薬は3日分、できれば7日分程度を手元に。先にもらった薬から飲み新しい薬を非常用に足す。総合感冒薬・胃腸薬・整腸剤、飲み合わせはかかりつけ医や薬剤師に相談。お薬手帳に薬の名前・使い方・アレルギーや副作用の経験
+
+  - id: nagoya-okusuri
+    kind: sonae
+    publisher: 名古屋市
+    title: お薬手帳
+    url: https://www.city.nagoya.jp/bousaiportal/taisaku/1036441/1013545.html
+    checked: 2026-12-15
+    about: 東日本大震災でお薬手帳を持っていた人はコンピューターの復旧前でもいつもの薬を受け取れた例。置き場所を決めて外出時は持ち歩く、市販薬や健康食品も記録する
+
+  - id: tochigi-okusuri
+    kind: sonae
+    publisher: 栃木県
+    title: おくすり手帳を持っていますか
+    url: https://www.pref.tochigi.lg.jp/e07/welfare/iryou/yakuji/documents/okusuritechou.html
+    checked: 2026-12-15
+    about: 処方薬と市販薬の記録を1冊にまとめると副作用やアレルギーが出た薬をすぐ調べられる。災害時はふだんの薬を医師などに正確に伝えられる。電子版は通信が途絶えても直近のデータを端末に保存できるものもある
+
+  - id: minamitama-jobiyaku
+    kind: sonae
+    publisher: 東京都南多摩保健所
+    title: 災害に役立つ常備薬の選び方
+    url: https://www.hokeniryo.metro.tokyo.lg.jp/minamitama/topics/zaitaku/saigai_jyobiyaku.html
+    checked: 2026-12-15
+    about: 総合感冒薬・胃腸薬・整腸剤とその理由。子どもには対象年齢と成分、大人用と子ども用を分ける。持病で薬を飲む人は買う前にかかりつけ医や薬剤師に相談
+
   - id: nerima-yohairyo
     kind: sonae
     publisher: 練馬区
