@@ -11,7 +11,7 @@ import { mtDiff } from '../src/machi-core.mjs';
 import { machiData, METRICS } from '../src/quiz.mjs';
 import { qDobonTopics } from '../src/quiz-core.mjs';
 import { KYOU_ORDER } from '../src/kyou.mjs';
-import { page } from '../src/layout.mjs';
+import { page, srcName } from '../src/layout.mjs';
 import { honbunText, honbunCount, HONBUN_MIN, jinobunCount, jinobunMeyasu } from '../scripts/honbun.mjs';
 import { douguPages } from '../src/pages/dougu.mjs';
 import { allYomimono } from '../src/pages/sonae-yomimono.mjs';
@@ -483,4 +483,19 @@ test('夜 #172：/hinmoku/light/ に「懐中電灯とランタン」の節が1�
     assert.ok(b.slice(b.lastIndexOf('出典</h2>')).includes(`${src.publisher}<cite>「${src.title}」</cite>`), 'izumi-lantern が出典に並ぶ');
     wording({ ...lt, body: b.slice(at, end) });
   }
+});
+
+// 夜 #178（C-029）：/hinmoku/keitai-toilet/ に「ためしに使うとき」の節。えらび方の目安のあと・まちがえやすいところの前・外へのリンクなし・出典に江東区と新宿区
+test('夜 #178：/hinmoku/keitai-toilet/ に「ためしに使うとき」の節が1つ・出典に江東区・新宿区', () => {
+  const kt = hinmokuPages({ items, sources, products: null, saigai: false }).find((p) => p.path === '/hinmoku/keitai-toilet/').body;
+  const head = 'ためしに使うとき</h2>';
+  assert.equal(kt.split(head).length - 1, 1);
+  const at = kt.indexOf(head);
+  const prev = kt.indexOf('えらび方の目安</h2>');
+  const next = kt.indexOf('まちがえやすいところ</h2>');
+  assert.ok(prev > 0 && prev < at && at < next, 'えらび方の目安のあと・まちがえやすいところの前');
+  assert.ok(!kt.slice(at, next).includes('<a href="http'), '節の中に外へのリンクがない');
+  const by = new Map(sources.sources.map((s) => [s.id, s]));
+  const list = kt.slice(kt.lastIndexOf('<ul class="notes">'));
+  for (const id of ['koto-toilet', 'shinjuku-toilet']) assert.ok(list.includes(srcName(by.get(id))), `${id} が出典に並ぶ`);
 });
