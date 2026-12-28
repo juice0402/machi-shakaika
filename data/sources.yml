@@ -363,6 +363,30 @@ sources:
     checked: 2026-11-09
     about: 丸形PSEマークのついたものをえらび、取扱説明書をよく読む（マークのないものは国内で販売できない）。車内など高温の所に置かない。膨らんだものは使うのをやめる。満充電のあと充電を続けない・合った充電器。一般ごみで捨てない。2024年7月12日更新
 
+  - id: kobe-battery
+    kind: sonae
+    publisher: 神戸市
+    title: 小型充電式電池（リチウムイオン電池等）・モバイルバッテリー・ボタン電池のごみの出し方
+    url: https://www.city.kobe.lg.jp/a04164/kurashi/recycle/gomi/dashikata/shushushinai/denchi.html
+    checked: 2026-12-15
+    about: クリーンステーション（ふだんのごみ）には出せない。区の公共施設の電池類回収ボックスか、JBRC会員企業の製品なら家電量販店などの小型充電式電池リサイクルボックスへ。電極にテープを貼ってから出す。膨張・破損したものはボックスに入れられず、区の環境局事業所に相談して持ちこむ。電池が取り外せない製品は無理に分解しない。収集車や処理施設で圧縮・破砕されるときに発熱・発火するおそれがある。環境局業務課・2026年8月21日更新
+
+  - id: fukuoka-battery
+    kind: sonae
+    publisher: 福岡市
+    title: 充電式電池を含む小型電子機器はごみ袋で出さないでください
+    url: https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html
+    checked: 2026-12-15
+    about: 充電式電池は火災の原因になるので、ごみ袋で出さない。モバイルバッテリーは資源物回収ボックスか小型充電式電池回収ペール缶へ。端子にテープを貼って絶縁し、分解せず機器ごと持ちこむ。膨張・液漏れ・破損のあるものは資源物回収ボックスだけで受け付ける。環境局ごみ減量推進課・2025年12月13日更新
+
+  - id: funabashi-battery
+    kind: sonae
+    publisher: 船橋市
+    title: 小型充電式電池の廃棄
+    url: https://www.city.funabashi.lg.jp/kurashi/gomi/004/p020505.html
+    checked: 2026-12-15
+    about: モバイルバッテリーなどの充電式電池は、リサイクル協力店の小型充電式電池リサイクルBOXへ。ふくらんだモバイルバッテリーは協力店でも不燃ごみの収集日でも回収できず、市の施設へ自分で持ちこむ。モバイルバッテリーや電子タバコなどの発火による火災が多発している。資源循環課・2026年5月28日更新
+
   - id: tokyo-bichiku
     kind: sonae
     publisher: 東京都

@@ -484,3 +484,29 @@ test('夜 #172：/hinmoku/light/ に「懐中電灯とランタン」の節が1�
     wording({ ...lt, body: b.slice(at, end) });
   }
 });
+
+// 夜 #184（C-029）：/hinmoku/battery/ に「使えなくなったら」の節。神戸市・福岡市・船橋市の案内だけで書く・「置き場所と入れかえ」と「まちがえやすいところ」のあいだ・外へのリンクなし
+test('夜 #184：/hinmoku/battery/ に「使えなくなったら」の節が1つ・出典に神戸市・福岡市・船橋市', () => {
+  const p = hinmokuPages({ items, sources, products: null, saigai: false }).find((x) => x.path === '/hinmoku/battery/');
+  const b = p.body;
+  const head = '使えなくなったら</h2>';
+  assert.equal(b.split(head).length - 1, 1, '見出しが1つ');
+  const at = b.indexOf(head);
+  const prev = b.indexOf('置き場所と入れかえ</h2>');
+  const next = b.indexOf('まちがえやすいところ</h2>');
+  assert.ok(prev > 0 && prev < at && at < next, '置き場所と入れかえのあと・まちがえやすいところの前');
+  const sec = b.slice(at, next);
+  assert.ok(!sec.includes('<a href="http'), '節の中に外へのリンクがない');
+  wording({ ...p, body: sec });
+  const by = new Map(sources.sources.map((s) => [s.id, s]));
+  const list = b.slice(b.lastIndexOf('出典</h2>'));
+  let pos = -1;
+  for (const id of ['kobe-battery', 'fukuoka-battery', 'funabashi-battery']) {
+    const s = by.get(id);
+    assert.ok(s, `${id} が sources.yml にある`);
+    assert.ok(sec.includes(s.publisher), `節で${s.publisher}を出す`);
+    const i = list.indexOf(`${s.publisher}<cite>「${s.title}」</cite>`);
+    assert.ok(i > pos, `${id} が出典にこの順で並ぶ`);
+    pos = i;
+  }
+});
