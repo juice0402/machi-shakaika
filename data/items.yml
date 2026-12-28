@@ -107,6 +107,13 @@ ikkodate:
 hanarete:
   sources: [maff-tanshin, nerima-yohairyo, bunkyo-youshien, ota-youshien, soumu-dengon, keishicho-dengon]
 
+# 薬と持病の備え（/sonae/kusuri/。12/15）。ページに出る数字は jibyo と yohairyo_days・mizu の per_day と、そこから計算した量だけ
+#   薬の量や飲み方は書かない（主治医や薬剤師に相談）
+kusuri:
+  jibyo: 3日分                  # 持病の薬を手元に置く日数（港区）
+  jibyo_better: 7日分程度       # できれば（港区）
+  sources: [minato-kusuri, nagoya-okusuri, tochigi-okusuri, maff-tanshin, nerima-yohairyo, minamitama-jobiyaku]
+
 # 家の外の備え2本（/sonae/kuruma-taisetsu/・/sonae/kitaku-konnan/。10/28 #19）。sources はページの出典に並べる id（この順）
 #   車のページは数字を出さない（積んでおく量の目安を公的な資料で確かめていないため）
 #   職場のページの数字は kitaku と mizu・shushoku の per_day（内閣府のガイドラインの水1人1日3L・主食3食と同じ）と、そこから計算した量だけ
