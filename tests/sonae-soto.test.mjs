@@ -72,6 +72,24 @@ test('家の外の備え：商品は置かず品目ページ6つへのリンク�
   assert.ok(page('/sonae/kuruma-taisetsu/').body.includes('雪の多い地域では'));
 });
 
+test('職場：「すぐに帰らない理由と、歩いて帰るとき」はバッグの節と連絡の節のあいだ・埼玉県と京都府の出典・外へのリンクなし（#186）', () => {
+  const kb = page('/sonae/kitaku-konnan/').body;
+  const h = 'すぐに帰らない理由と、歩いて帰るとき</h2>';
+  assert.equal(kb.split(h).length - 1, 1);
+  const i = kb.indexOf(h);
+  const iBag = kb.indexOf('通勤のバッグに入れるもの</h2>');
+  const iFam = kb.indexOf('家族との連絡の決めごと</h2>');
+  assert.ok(iBag > 0 && iBag < i && i < iFam);
+  assert.ok(!kb.slice(i, iFam).includes('<a href="http'));
+  const sec = text(kb.slice(i, iFam));
+  for (const w of ['九都県市', '関西広域連合']) assert.equal(sec.split(w).length - 1, 1, w);
+  for (const id of ['saitama-kitaku', 'kyoto-kitaku']) {
+    assert.ok(items.kitaku.sources.includes(id), id);
+    const s = sources.sources.find((x) => x.id === id);
+    assert.ok(s && s.title && kb.includes(s.url), id);
+  }
+});
+
 test('入口：/sonae/ の棚・冬の停電の末尾・読みものの末尾', () => {
   const shelf = sonaePages({ cc, items, sources }).find((p) => p.path === '/sonae/').body;
   for (const s of SOTO) assert.ok(shelf.includes(`href="${s.path}"`), s.path);

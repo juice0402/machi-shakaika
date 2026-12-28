@@ -123,7 +123,7 @@ kitaku:
   days: 3          # 職場の備蓄は従業員の3日分（内閣府のガイドライン・東京都帰宅困難者対策条例）
   moufu: 1         # 毛布は1人1枚（内閣府のガイドライン）
   dengon: '171'    # 災害用伝言ダイヤルの番号（内閣府のガイドライン）
-  sources: [bousai-kitaku, keishicho-kitaku, nerima-yohairyo, osaka-bichiku, kanagawa-toilet]
+  sources: [bousai-kitaku, keishicho-kitaku, nerima-yohairyo, osaka-bichiku, kanagawa-toilet, saitama-kitaku, kyoto-kitaku]
 
 items:
   - id: mizu
