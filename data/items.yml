@@ -114,6 +114,14 @@ kusuri:
   jibyo_better: 7日分程度       # できれば（港区）
   sources: [minato-kusuri, nagoya-okusuri, tochigi-okusuri, maff-tanshin, nerima-yohairyo, minamitama-jobiyaku]
 
+# 衛生の備え（/sonae/eisei/。12/29）。ページに出る数字は mizu・osaji・susugi と keitai-toilet の per_day・days.min と、そこから計算した量だけ
+#   福岡市の「簡易トイレ1人1日5回×3日分」は keitai-toilet の per_day と days.min と同じ
+eisei:
+  mizu: 約30mL                  # 少ない水の歯みがきでコップに用意する水（熊本市）
+  osaji: 大さじ2杯              # 同じ量の言いかえ（熊本市）
+  susugi: 2～3回                # 最後のすすぎ（熊本市）
+  sources: [kumamoto-koukuu, minamitama-eisei, fukuoka-bichiku, yokohama-saigaigomi]
+
 # 家の外の備え2本（/sonae/kuruma-taisetsu/・/sonae/kitaku-konnan/。10/28 #19）。sources はページの出典に並べる id（この順）
 #   車のページは数字を出さない（積んでおく量の目安を公的な資料で確かめていないため）
 #   職場のページの数字は kitaku と mizu・shushoku の per_day（内閣府のガイドラインの水1人1日3L・主食3食と同じ）と、そこから計算した量だけ
