@@ -31,7 +31,7 @@ test('読みもの：本文の数字は items.yml とそこから計算したも
   const { min, better } = items.days;
   const y = items.yohairyo_days;
   const m = cc.by.shushoku.per_day;
-  const allowed = new Set([1, 2, 4, min, better, w, t, m, y, need(w, 4, better), need(t, 4, better), need(w, 2, y), ...[w, m, t].flatMap((v) => [need(v, 1, min), need(v, 1, better)]), ...Object.values(items.minaoshi.hi).flatMap((d) => d.match(/\d+/g).map(Number)), ...[items.kasai.tenken, items.kasai.koukan].flatMap((d) => d.match(/\d+/g).map(Number)), ...Object.values(items.dansui).filter((d) => typeof d === 'string').flatMap((d) => (d.match(/\d+/g) ?? []).map(Number)), ...[items.mochidashi.omosa, items.mochidashi.tenken].flatMap((d) => (d.match(/\d+/g) ?? []).map(Number)), ...Object.values(items.renraku).flat().filter((d) => typeof d === 'string').flatMap((d) => (d.match(/\d+/g) ?? []).map(Number)), ...items.checklists.map((c) => c.entries.length)]);
+  const allowed = new Set([1, 2, 4, min, better, w, t, m, y, need(w, 4, better), need(t, 4, better), need(w, 2, y), ...[w, m, t].flatMap((v) => [need(v, 1, min), need(v, 1, better)]), ...Object.values(items.minaoshi.hi).flatMap((d) => d.match(/\d+/g).map(Number)), ...[items.kasai.tenken, items.kasai.koukan].flatMap((d) => d.match(/\d+/g).map(Number)), ...Object.values(items.dansui).filter((d) => typeof d === 'string').flatMap((d) => (d.match(/\d+/g) ?? []).map(Number)), ...[items.mochidashi.omosa, items.mochidashi.tenken].flatMap((d) => (d.match(/\d+/g) ?? []).map(Number)), ...Object.values(items.renraku).flat().filter((d) => typeof d === 'string').flatMap((d) => (d.match(/\d+/g) ?? []).map(Number)), ...items.checklists.map((c) => c.entries.length), ...Object.values(items.akachan.ekitai_kigen).flatMap((d) => d.match(/\d+/g).map(Number))]);
   // 世帯の人数と備蓄の量：国勢調査の値（小数1けた・割合）と、人数ごとの量・ボトルの本数・ボンベの例
   const mu = readMunis();
   const zz = derive(mu.areas['00000']);
@@ -152,4 +152,19 @@ test('年に2回の備えの見直し：「見直す日を決める」の節に�
   const iNext = m.body.indexOf(`${hi.bousai}に量を数える</h2>`);
   assert.ok(iSec > 0 && iSec < iLink && iLink < iNext);
   for (const p of pages.filter((x) => x.path !== '/sonae/minaoshi/')) assert.ok(!p.body.includes('href="/koyomi/"'), p.path);
+});
+
+test('/sonae/akachan-koureisha/：液体ミルクを使うときの節は赤ちゃんと高齢の家族のあいだ・出典3つ・外へのリンクなし', () => {
+  const b = pages.find((p) => p.path === '/sonae/akachan-koureisha/').body;
+  const heads = [...b.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  assert.equal(heads.filter((h) => h === '液体ミルクを使うとき').length, 1);
+  const iA = heads.indexOf('赤ちゃん'), iE = heads.indexOf('液体ミルクを使うとき'), iK = heads.indexOf('高齢の家族');
+  assert.ok(iA >= 0 && iA < iE && iE < iK);
+  const sec = b.slice(b.search(/<h2[^>]*>(<[^>]+>)*液体ミルクを使うとき/), b.search(/<h2[^>]*>(<[^>]+>)*高齢の家族/));
+  assert.ok(sec.length > 0 && !sec.includes('<a href="http'));
+  assert.ok(sec.includes(items.akachan.ekitai_kigen.kami) && sec.includes(items.akachan.ekitai_kigen.kan));
+  for (const id of ['caa-ekitai-milk', 'nakahara-ekitai-milk', 'naikaku-junyu']) {
+    assert.ok(items.akachan.sources.includes(id), id);
+    assert.ok(b.includes(sources.sources.find((x) => x.id === id).url), id);
+  }
 });
