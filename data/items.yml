@@ -32,7 +32,11 @@ jishin:
 zaitaku:
   sources: [chiba-zaitaku, maff-sonae, miyagi-mizu, hiroshima-toilet, kanagawa-toilet, bousai-teiden, caa-hakkaden, suginami-mansion, hepco-saigai, kantei-sonae, osaka-bichiku]
 akachan:
-  sources: [nerima-yohairyo, maff-guide, maff-stock, nagasaki-mochidashi, maff-sonae, chiba-pref-mansion, maff-shuno, tokyo-bichiku-toilet]
+  # 液体ミルクの保存できる期間（caa-ekitai-milk の言い方のまま・12/29）
+  ekitai_kigen:
+    kami: 約6か月
+    kan: 約1年
+  sources: [nerima-yohairyo, maff-guide, maff-stock, nagasaki-mochidashi, maff-sonae, chiba-pref-mansion, maff-shuno, tokyo-bichiku-toilet, caa-ekitai-milk, nakahara-ekitai-milk, naikaku-junyu]
 # 街とつながる読みもの2本（/sonae/hitorigurashi/・/sonae/mansion/。市区町村ページ「この街の備え」から）
 #   ページに出る数字は days・mizu・shushoku・keitai-toilet の per_day と、そこから計算した1人分・家族の量だけ。新しい数字は足していない
 hitori:
