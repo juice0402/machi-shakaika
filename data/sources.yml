@@ -281,6 +281,38 @@ sources:
     checked: 2026-12-15
     about: 総合感冒薬・胃腸薬・整腸剤とその理由。子どもには対象年齢と成分、大人用と子ども用を分ける。持病で薬を飲む人は買う前にかかりつけ医や薬剤師に相談
 
+  - id: kumamoto-koukuu
+    kind: sonae
+    publisher: 熊本市
+    title: 災害時の備えについて～歯やお口の健康も大切です～
+    url: https://www.city.kumamoto.jp/kiji00357224/index.html
+    checked: 2026-12-29
+    about: 断水時は飲み水が先で歯みがきをためらう人がいる。みがけないと口の細菌がふえ健康に影響することがある。コップに約30mL（大さじ2杯）の水で歯ブラシをぬらしてみがき、よごれは口腔用ウェットティッシュ（なければティッシュ）でふき取る。最後は2～3回に分けてすすぐ。液体ハミガキなら水なしでも
+
+  - id: minamitama-eisei
+    kind: sonae
+    publisher: 東京都南多摩保健所
+    title: いつもの備え～在宅避難時の衛生・健康管理～
+    url: https://www.hokeniryo.metro.tokyo.lg.jp/shisetsu/jigyosyo/hokenjyo/minamitama/topics/zaitaku/zaitakuhinaneiseikenkou
+    checked: 2026-12-29
+    about: 在宅避難の備蓄品の一覧。トイレ（簡易トイレ・消臭スプレー・消臭袋・大人用のおしりふき）、体の清潔（体拭き用のウエットタオル・口内洗浄液）、食器や手指の清潔（ラップ・アルミホイル・ポリ袋・生ごみ用の消臭袋・キッチンペーパー・ウエットティッシュ）、せきエチケット（マスク）、女性用品（生理用品とライナー）、高齢者（入れ歯用洗浄剤・吸水パッド）、乳幼児（おむつなど）
+
+  - id: fukuoka-bichiku
+    kind: sonae
+    publisher: 福岡市
+    title: 家庭での備蓄と非常持出品
+    url: https://www.city.fukuoka.lg.jp/bousai/kateidenobitikunituite.html
+    checked: 2026-12-29
+    about: 備蓄品に簡易トイレ（1人1日5回×3日分がめやす）・トイレットペーパー・ビニール袋とごみ袋・ウェットティッシュ・水のいらないシャンプー。女性の項目に生理用品と防臭袋
+
+  - id: yokohama-saigaigomi
+    kind: sonae
+    publisher: 横浜市
+    title: 災害時の資源とごみの分け方・出し方
+    url: https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/saigai/dw01.html
+    checked: 2026-12-29
+    about: 大規模な災害では生活ごみの収集を中止する場合があり、再開まで家庭で保管する。使用後のトイレパックはほかの燃やすごみと別の袋で、トイレパックだけまとめて燃やすごみの日に出す
+
   - id: maff-erabikata
     kind: sonae
     publisher: 農林水産省
